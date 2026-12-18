@@ -6,7 +6,7 @@
   <title>Natal Encantado PVH – Árvores de Natal com Frete Grátis em Porto Velho</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -18,11 +18,11 @@
           },
           colors: {
             natal: {
-              red: '#B91C1C',
-              gold: '#D97706',
-              green: '#15803D',
+              red: '#991B1B',
+              gold: '#B45309',
+              green: '#065F46',
               dark: '#1C1917',
-              light: '#FAFAF9',
+              light: '#FAF9F6',
             }
           }
         }
@@ -36,28 +36,28 @@
     .product-image {
       aspect-ratio: 4 / 3;
       object-fit: cover;
-      transition: transform 0.3s ease;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .group:hover .product-image {
-      transform: scale(1.05);
+      transform: scale(1.08);
     }
     .modal-backdrop {
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
     }
   </style>
 </head>
-<body class="bg-natal-light text-natal-dark font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-natal-light text-natal-dark font-sans antialiased min-h-screen flex flex-col selection:bg-natal-red selection:text-white">
 
   <!-- Header -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-200">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-      <a href="#" class="flex items-center space-x-2">
-        <span class="text-2xl sm:text-3xl font-serif text-natal-red font-bold">🎄 Natal Encantado</span>
-        <span class="hidden sm:inline-block text-xs font-semibold uppercase tracking-wider text-stone-500 bg-stone-100 px-2.5 py-1 rounded-full">Porto Velho</span>
+      <a href="#" class="flex items-center space-x-3">
+        <span class="text-2xl sm:text-3xl font-serif text-natal-red font-bold tracking-tight">🎄 Natal Encantado</span>
+        <span class="hidden sm:inline-block text-xs font-semibold uppercase tracking-wider text-natal-gold bg-amber-50 border border-amber-200/60 px-3 py-1 rounded-full">Porto Velho</span>
       </a>
 
-      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-700">
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-600">
         <a href="#catalogo" class="hover:text-natal-red transition-colors">Catálogo</a>
         <a href="#vantagens" class="hover:text-natal-red transition-colors">Diferenciais</a>
         <a href="#entrega" class="hover:text-natal-red transition-colors">Entrega</a>
@@ -65,38 +65,40 @@
       </nav>
 
       <div class="flex items-center space-x-3">
-        <button id="open-cart-desktop" class="relative p-2 rounded-full hover:bg-stone-100 transition-colors">
-          <svg class="w-6 h-6 text-stone-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button id="open-cart-desktop" class="relative p-2.5 rounded-xl text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
           </svg>
-          <span id="cart-count-desktop" class="absolute top-0 right-0 bg-natal-red text-white text-[11px] font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+          <span id="cart-count-desktop" class="absolute -top-1 -right-1 bg-natal-red text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-xs">0</span>
         </button>
       </div>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="relative bg-gradient-to-br from-stone-900 via-stone-800 to-stone-900 text-white py-16 sm:py-24 overflow-hidden">
-    <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#d97706_1px,transparent_1px)] [background-size:20px_20px]"></div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
-      <div class="max-w-3xl space-y-6">
-        <div class="inline-flex items-center space-x-2 bg-natal-red/20 border border-natal-red/30 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-natal-gold">
+  <section class="relative bg-gradient-to-br from-stone-900 via-stone-800 to-stone-950 text-white py-20 lg:py-28 overflow-hidden">
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-8">
+        <div class="inline-flex items-center space-x-2 bg-natal-red/30 border border-natal-red/40 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest text-amber-300">
           <span>Envios em até 24h</span>
           <span>•</span>
           <span>Frete Grátis em Porto Velho</span>
         </div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-white leading-tight">
+        
+        <h1 class="text-4xl sm:text-6xl font-serif font-extrabold tracking-tight text-white leading-[1.1]">
           Sua casa iluminada com a magia do Natal.
         </h1>
+        
         <p class="text-base sm:text-lg text-stone-300 max-w-2xl leading-relaxed">
-          Árvores completas, decorações sofisticadas e atendimento direto em Porto Velho. Escolha seu modelo abaixo e receba tudo pronto para montar.
+          Árvores completas de alto padrão com galhos articulados e volumosos, iluminação aconchegante e entrega expressa em toda Porto Velho. Escolha seu modelo abaixo, adicione ao carrinho e encomende.
         </p>
-        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-4">
-          <a href="#catalogo" class="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 bg-natal-red hover:bg-red-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all">
+
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-start gap-4">
+          <a href="#catalogo" class="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 bg-natal-red hover:bg-red-800 text-white font-semibold rounded-xl shadow-lg hover:shadow-red-900/40 transition-all cursor-pointer">
             Ver Catálogo Completo
           </a>
-          <a href="#contato" class="w-full sm:w-auto inline-flex justify-center items-center px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg backdrop-blur-sm transition-all border border-white/20">
-            Falar com Vendedor
+          <a href="#contato" class="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 bg-white/10 hover:bg-white/15 text-white font-semibold rounded-xl backdrop-blur-md transition-all border border-white/20 cursor-pointer">
+            Consultar Vendedor
           </a>
         </div>
       </div>
@@ -104,157 +106,158 @@
   </section>
 
   <!-- Catálogo -->
-  <section id="catalogo" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+  <section id="catalogo" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
       <div>
-        <h2 class="text-3xl font-serif font-bold text-natal-dark">Catálogo Natalino</h2>
-        <p class="text-stone-600 mt-1">Selecione o tamanho ideal com garantia de durabilidade e elegância.</p>
+        <span class="text-xs font-bold uppercase tracking-widest text-natal-red bg-red-50 px-3 py-1 rounded-md border border-red-100">Catálogo Oficial</span>
+        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-stone-900 mt-2">Árvores de Natal Disponíveis</h2>
+        <p class="text-stone-600 mt-2">Selecione o tamanho ideal com garantia de durabilidade e galhos volumosos.</p>
       </div>
 
-      <div class="flex items-center space-x-2 overflow-x-auto pb-2 sm:pb-0">
-        <button class="filter-btn active-filter px-4 py-2 rounded-lg text-sm font-semibold bg-natal-red text-white transition-all shadow-sm" data-filter="all">Todos</button>
-        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all shadow-sm" data-filter="arvores">Árvores</button>
-        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all shadow-sm" data-filter="iluminacao">Iluminação</button>
-        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all shadow-sm" data-filter="acessorios">Acessórios</button>
+      <div class="flex items-center space-x-2 overflow-x-auto pb-2 md:pb-0">
+        <button class="filter-btn active-filter px-5 py-2.5 rounded-xl text-sm font-semibold bg-natal-red text-white transition-all shadow-xs cursor-pointer" data-filter="all">Todos</button>
+        <button class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all shadow-xs cursor-pointer" data-filter="arvores">Árvores</button>
+        <button class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all shadow-xs cursor-pointer" data-filter="iluminacao">Iluminação</button>
+        <button class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all shadow-xs cursor-pointer" data-filter="acessorios">Acessórios</button>
       </div>
     </div>
 
     <!-- Grid de Produtos -->
-    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-      <!-- Árvore 50cm -->
-      <article class="product-card group bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="arvores" data-title="Árvore de Natal de Mesa (50cm)" data-price="49.99">
+    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Árvore 50cm - R$ 49.99 -->
+      <article class="product-card group bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="arvores" data-title="Árvore de Natal de Mesa (50cm)" data-price="49.99">
         <div class="relative overflow-hidden bg-stone-100">
-          <img src="https://images.unsplash.com/photo-1543589924-8a8baf3dff7d?auto=format&fit=crop&w=800&q=80" alt="Árvore de Natal de Mesa 50cm" class="product-image w-full">
-          <span class="absolute top-3 left-3 bg-stone-900/80 text-white text-xs font-semibold px-2.5 py-1 rounded backrop-blur-sm">50 cm</span>
+          <img src="https://images.unsplash.com/photo-1607599131821-3d7f9f25fe73?auto=format&fit=crop&w=800&q=80" alt="Árvore de Natal de Mesa 50cm" class="product-image w-full">
+          <span class="absolute top-4 left-4 bg-stone-900/90 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">50 cm</span>
         </div>
         <div class="p-6 flex-1 flex flex-col justify-between">
           <div>
-            <h3 class="text-lg font-bold text-stone-900 group-hover:text-natal-red transition-colors">Árvore de Natal de Mesa</h3>
-            <p class="text-sm text-stone-500 mt-1 leading-relaxed">Compacta echarmosa, perfeita para mesas de centro, escritórios e aparadores. Fácil de montar e guardar.</p>
+            <h3 class="text-xl font-bold text-stone-900 group-hover:text-natal-red transition-colors">Árvore de Natal de Mesa</h3>
+            <p class="text-sm text-stone-500 mt-2 leading-relaxed">Compacta e charmosa, perfeita para mesas de centro, escritórios e aparadores. Fácil de montar e guardar.</p>
           </div>
-          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
+          <div class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
             <div>
-              <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
-              <span class="text-xl font-bold text-stone-900">R$ 49,99</span>
+              <span class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
+              <span class="text-2xl font-bold text-stone-900">R$ 49,99</span>
             </div>
-            <button class="buy-btn px-4 py-2.5 bg-natal-red hover:bg-red-700 text-white text-sm font-semibold rounded-lg shadow transition-all cursor-pointer">
-              Encomendar
+            <button class="buy-btn px-5 py-3 bg-natal-red hover:bg-red-800 text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer">
+              Adicionar ao Carrinho
             </button>
           </div>
         </div>
       </article>
 
-      <!-- Árvore 1.20m -->
-      <article class="product-card group bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="arvores" data-title="Pinheiro Clássico Natalino (1,20m)" data-price="69.99">
+      <!-- Árvore 1.20m - R$ 69.99 -->
+      <article class="product-card group bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="arvores" data-title="Pinheiro Clássico Natalino (1,20m)" data-price="69.99">
         <div class="relative overflow-hidden bg-stone-100">
-          <img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=80" alt="Pinheiro Clássico 1,20m" class="product-image w-full">
-          <span class="absolute top-3 left-3 bg-stone-900/80 text-white text-xs font-semibold px-2.5 py-1 rounded backrop-blur-sm">1,20m</span>
+          <img src="https://images.unsplash.com/photo-1579606779506-654fe525997b?auto=format&fit=crop&w=800&q=80" alt="Pinheiro Clássico 1,20m" class="product-image w-full">
+          <span class="absolute top-4 left-4 bg-stone-900/90 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">1,20m</span>
         </div>
         <div class="p-6 flex-1 flex flex-col justify-between">
           <div>
-            <h3 class="text-lg font-bold text-stone-900 group-hover:text-natal-red transition-colors">Pinheiro Clássico Natalino</h3>
-            <p class="text-sm text-stone-500 mt-1 leading-relaxed">Estrutura firme e galhos volumosos que entregam o aspecto natural e tradicional do natal em qualquer sala.</p>
+            <h3 class="text-xl font-bold text-stone-900 group-hover:text-natal-red transition-colors">Pinheiro Clássico Natalino</h3>
+            <p class="text-sm text-stone-500 mt-2 leading-relaxed">Estrutura firme e galhos volumosos que entregam o aspecto natural e tradicional do natal em qualquer sala.</p>
           </div>
-          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
+          <div class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
             <div>
-              <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
-              <span class="text-xl font-bold text-stone-900">R$ 69,99</span>
+              <span class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
+              <span class="text-2xl font-bold text-stone-900">R$ 69,99</span>
             </div>
-            <button class="buy-btn px-4 py-2.5 bg-natal-red hover:bg-red-700 text-white text-sm font-semibold rounded-lg shadow transition-all cursor-pointer">
-              Encomendar
+            <button class="buy-btn px-5 py-3 bg-natal-red hover:bg-red-800 text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer">
+              Adicionar ao Carrinho
             </button>
           </div>
         </div>
       </article>
 
-      <!-- Árvore 1.60m -->
-      <article class="product-card group bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="arvores" data-title="Árvore Imperial Densa (1,60m)" data-price="99.99">
+      <!-- Árvore 1.60m - R$ 99.99 -->
+      <article class="product-card group bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="arvores" data-title="Árvore Imperial Densa (1,60m)" data-price="99.99">
         <div class="relative overflow-hidden bg-stone-100">
-          <img src="https://images.unsplash.com/photo-1576703588725-d975a5e3e29f?auto=format&fit=crop&w=800&q=80" alt="Árvore Imperial 1,60m" class="product-image w-full">
-          <span class="absolute top-3 left-3 bg-natal-gold text-stone-900 text-xs font-bold px-2.5 py-1 rounded backrop-blur-sm">Destaque</span>
-          <span class="absolute top-3 right-3 bg-stone-900/80 text-white text-xs font-semibold px-2.5 py-1 rounded backrop-blur-sm">1,60m</span>
+          <img src="https://images.unsplash.com/photo-1543589924-8a8baf3dff7d?auto=format&fit=crop&w=800&q=80" alt="Árvore Imperial 1,60m" class="product-image w-full">
+          <span class="absolute top-4 left-4 bg-natal-gold text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Destaque</span>
+          <span class="absolute top-4 right-4 bg-stone-900/90 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">1,60m</span>
         </div>
         <div class="p-6 flex-1 flex flex-col justify-between">
           <div>
-            <h3 class="text-lg font-bold text-stone-900 group-hover:text-natal-red transition-colors">Árvore Imperial Densa</h3>
-            <p class="text-sm text-stone-500 mt-1 leading-relaxed">Nossa opção principal mais chamativa. Altura imponente, galhos densos e acabamento premium para destacar sua decoração.</p>
+            <h3 class="text-xl font-bold text-stone-900 group-hover:text-natal-red transition-colors">Árvore Imperial Densa</h3>
+            <p class="text-sm text-stone-500 mt-2 leading-relaxed">Nossa opção principal mais chamativa. Altura imponente, galhos densos e acabamento premium para destacar sua decoração.</p>
           </div>
-          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
+          <div class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
             <div>
-              <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
-              <span class="text-xl font-bold text-stone-900">R$ 99,99</span>
+              <span class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
+              <span class="text-2xl font-bold text-stone-900">R$ 99,99</span>
             </div>
-            <button class="buy-btn px-4 py-2.5 bg-natal-red hover:bg-red-700 text-white text-sm font-semibold rounded-lg shadow transition-all cursor-pointer">
-              Encomendar
+            <button class="buy-btn px-5 py-3 bg-natal-red hover:bg-red-800 text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer">
+              Adicionar ao Carrinho
             </button>
           </div>
         </div>
       </article>
 
       <!-- Cortina de LED -->
-      <article class="product-card group bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="iluminacao" data-title="Cortina de LED Cascata (3m x 3m)" data-price="89.90">
+      <article class="product-card group bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="iluminacao" data-title="Cortina de LED Cascata (3m x 3m)" data-price="89.90">
         <div class="relative overflow-hidden bg-stone-100">
           <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80" alt="Cortina de LED" class="product-image w-full">
-          <span class="absolute top-3 left-3 bg-stone-900/80 text-white text-xs font-semibold px-2.5 py-1 rounded backrop-blur-sm">LED</span>
+          <span class="absolute top-4 left-4 bg-stone-900/90 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">LED</span>
         </div>
         <div class="p-6 flex-1 flex flex-col justify-between">
           <div>
-            <h3 class="text-lg font-bold text-stone-900 group-hover:text-natal-red transition-colors">Cortina de LED Cascata</h3>
-            <p class="text-sm text-stone-500 mt-1 leading-relaxed">3 metros de comprimento. Luz branco quente que cria um efeito aconchegante e luxuoso na parede ou janela.</p>
+            <h3 class="text-xl font-bold text-stone-900 group-hover:text-natal-red transition-colors">Cortina de LED Cascata</h3>
+            <p class="text-sm text-stone-500 mt-2 leading-relaxed">3 metros de comprimento. Luz branco quente que cria um efeito aconchegante e luxuoso na parede ou janela.</p>
           </div>
-          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
+          <div class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
             <div>
-              <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
-              <span class="text-xl font-bold text-stone-900">R$ 89,90</span>
+              <span class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
+              <span class="text-2xl font-bold text-stone-900">R$ 89,90</span>
             </div>
-            <button class="buy-btn px-4 py-2.5 bg-natal-red hover:bg-red-700 text-white text-sm font-semibold rounded-lg shadow transition-all cursor-pointer">
-              Encomendar
+            <button class="buy-btn px-5 py-3 bg-natal-red hover:bg-red-800 text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer">
+              Adicionar ao Carrinho
             </button>
           </div>
         </div>
       </article>
 
       <!-- Kit Bolas Natalinas -->
-      <article class="product-card group bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="acessorios" data-title="Kit 30 Bolas Natalinas Rosé Gold" data-price="59.90">
+      <article class="product-card group bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="acessorios" data-title="Kit 30 Bolas Natalinas Rosé Gold" data-price="59.90">
         <div class="relative overflow-hidden bg-stone-100">
           <img src="https://images.unsplash.com/photo-1579606779506-654fe525997b?auto=format&fit=crop&w=800&q=80" alt="Kit de Bolas" class="product-image w-full">
-          <span class="absolute top-3 left-3 bg-stone-900/80 text-white text-xs font-semibold px-2.5 py-1 rounded backrop-blur-sm">Kit</span>
+          <span class="absolute top-4 left-4 bg-stone-900/90 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Kit</span>
         </div>
         <div class="p-6 flex-1 flex flex-col justify-between">
           <div>
-            <h3 class="text-lg font-bold text-stone-900 group-hover:text-natal-red transition-colors">Kit 30 Bolas Natalinas</h3>
-            <p class="text-sm text-stone-500 mt-1 leading-relaxed">Acabamento misto (fosco, brilho e glitter). Variedade de tamanhos para cobrir perfeitamente árvores a partir de 1,20m.</p>
+            <h3 class="text-xl font-bold text-stone-900 group-hover:text-natal-red transition-colors">Kit 30 Bolas Natalinas</h3>
+            <p class="text-sm text-stone-500 mt-2 leading-relaxed">Acabamento misto (fosco, brilho e glitter). Variedade de tamanhos para cobrir perfeitamente árvores a partir de 1,20m.</p>
           </div>
-          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
+          <div class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
             <div>
-              <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
-              <span class="text-xl font-bold text-stone-900">R$ 59,90</span>
+              <span class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
+              <span class="text-2xl font-bold text-stone-900">R$ 59,90</span>
             </div>
-            <button class="buy-btn px-4 py-2.5 bg-natal-red hover:bg-red-700 text-white text-sm font-semibold rounded-lg shadow transition-all cursor-pointer">
-              Encomendar
+            <button class="buy-btn px-5 py-3 bg-natal-red hover:bg-red-800 text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer">
+              Adicionar ao Carrinho
             </button>
           </div>
         </div>
       </article>
 
       <!-- Estrela Ponteira -->
-      <article class="product-card group bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="acessorios" data-title="Ponteira Estrela Iluminada" data-price="39.90">
+      <article class="product-card group bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="acessorios" data-title="Ponteira Estrela Iluminada" data-price="39.90">
         <div class="relative overflow-hidden bg-stone-100">
           <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80" alt="Ponteira Estrela" class="product-image w-full">
-          <span class="absolute top-3 left-3 bg-stone-900/80 text-white text-xs font-semibold px-2.5 py-1 rounded backrop-blur-sm">Topo</span>
+          <span class="absolute top-4 left-4 bg-stone-900/90 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Topo</span>
         </div>
         <div class="p-6 flex-1 flex flex-col justify-between">
           <div>
-            <h3 class="text-lg font-bold text-stone-900 group-hover:text-natal-red transition-colors">Ponteira Estrela Iluminada</h3>
-            <p class="text-sm text-stone-500 mt-1 leading-relaxed">O toque final indispensável. Estrela com iluminação interna suave que coroa o topo da sua árvore com elegância.</p>
+            <h3 class="text-xl font-bold text-stone-900 group-hover:text-natal-red transition-colors">Ponteira Estrela Iluminada</h3>
+            <p class="text-sm text-stone-500 mt-2 leading-relaxed">O toque final indispensável. Estrela com iluminação interna suave que coroa o topo da sua árvore com elegância.</p>
           </div>
-          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
+          <div class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
             <div>
-              <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
-              <span class="text-xl font-bold text-stone-900">R$ 39,90</span>
+              <span class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
+              <span class="text-2xl font-bold text-stone-900">R$ 39,90</span>
             </div>
-            <button class="buy-btn px-4 py-2.5 bg-natal-red hover:bg-red-700 text-white text-sm font-semibold rounded-lg shadow transition-all cursor-pointer">
-              Encomendar
+            <button class="buy-btn px-5 py-3 bg-natal-red hover:bg-red-800 text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer">
+              Adicionar ao Carrinho
             </button>
           </div>
         </div>
@@ -263,69 +266,82 @@
   </section>
 
   <!-- Diferenciais -->
-  <section id="vantagens" class="bg-stone-100 py-16 sm:py-20 border-y border-stone-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
-      <h2 class="text-3xl font-serif font-bold text-stone-900">Qualidade de especialista</h2>
-      <p class="mt-4 text-stone-600 leading-relaxed">
-        Não vendemos apenas itens soltos. Nosso foco é garantir que você receba um conjunto harmônico, testado e pronto para transformar sua sala com o mínimo de esforço.
-      </p>
+  <section id="vantagens" class="bg-stone-900 text-white py-20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-3xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">Qualidade de Especialista</h2>
+        <p class="mt-4 text-stone-400 text-base leading-relaxed">
+          Não vendemos apenas itens soltos. Nosso foco é garantir que você receba um conjunto harmônico, testado e pronto para transformar sua sala com o mínimo de esforço.
+        </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 text-left">
-        <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
-          <div class="w-12 h-12 bg-natal-red/10 text-natal-red rounded-lg flex items-center justify-center font-bold mb-4 text-lg">01</div>
-          <h3 class="font-bold text-stone-900 text-lg">Montagem Rápida</h3>
-          <p class="text-sm text-stone-600 mt-2">Árvores com base firme e galhos articulados que abrem em minutos sem complicação.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-14 text-left">
+        <div class="bg-stone-800/80 p-8 rounded-2xl border border-stone-700/60 shadow-lg">
+          <div class="w-12 h-12 bg-natal-red/20 text-natal-red rounded-xl flex items-center justify-center font-bold mb-6 text-lg border border-natal-red/30">01</div>
+          <h3 class="font-bold text-white text-xl">Montagem Rápida</h3>
+          <p class="text-sm text-stone-400 mt-3 leading-relaxed">Árvores com base firme e galhos articulados que abrem em minutos sem complicação.</p>
         </div>
 
-        <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
-          <div class="w-12 h-12 bg-natal-gold/10 text-natal-gold rounded-lg flex items-center justify-center font-bold mb-4 text-lg">02</div>
-          <h3 class="font-bold text-stone-900 text-lg">Fios Ocultos</h3>
-          <p class="text-sm text-stone-600 mt-2">Iluminação selecionada para se mesclar à folhagem, mantendo o visual limpo e profissional.</p>
+        <div class="bg-stone-800/80 p-8 rounded-2xl border border-stone-700/60 shadow-lg">
+          <div class="w-12 h-12 bg-amber-500/10 text-amber-500 rounded-xl flex items-center justify-center font-bold mb-6 text-lg border border-amber-500/20">02</div>
+          <h3 class="font-bold text-white text-xl">Fios Ocultos</h3>
+          <p class="text-sm text-stone-400 mt-3 leading-relaxed">Iluminação selecionada para se mesclar à folhagem, mantendo o visual limpo e profissional.</p>
         </div>
 
-        <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
-          <div class="w-12 h-12 bg-natal-green/10 text-natal-green rounded-lg flex items-center justify-center font-bold mb-4 text-lg">03</div>
-          <h3 class="font-bold text-stone-900 text-lg">Durabilidade</h3>
-          <p class="text-sm text-stone-600 mt-2">Materiais resistentes que não soltam cerdas facilmente e podem ser guardados para os próximos natais.</p>
+        <div class="bg-stone-800/80 p-8 rounded-2xl border border-stone-700/60 shadow-lg">
+          <div class="w-12 h-12 bg-emerald-500/10 text-emerald-500 rounded-xl flex items-center justify-center font-bold mb-6 text-lg border border-emerald-500/20">03</div>
+          <h3 class="font-bold text-white text-xl">Durabilidade</h3>
+          <p class="text-sm text-stone-400 mt-3 leading-relaxed">Materiais resistentes que não soltam cerdas facilmente e podem ser guardados para os próximos natais.</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Política de Entrega -->
-  <section id="entrega" class="py-16 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <span class="text-xs font-semibold uppercase tracking-wider text-natal-green bg-green-50 px-3 py-1 rounded-full border border-green-200">Entrega Local</span>
-    <h2 class="text-3xl font-serif font-bold text-stone-900 mt-4">Frete Grátis em Porto Velho</h2>
-    <p class="mt-4 text-stone-600 text-base sm:text-lg leading-relaxed">
+  <section id="entrega" class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <span class="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-4 py-1.5 rounded-full border border-emerald-200">Entrega Local</span>
+    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-stone-900 mt-4">Frete Grátis em Porto Velho</h2>
+    <p class="mt-4 text-stone-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
       Atendemos todos os bairros de Porto Velho com entrega expressa. Confirmou o pedido, nossa equipe organiza o envio direto para o seu endereço. Nada de caixas esperando semanas ou fretes abusivos.
     </p>
 
-    <div class="mt-8 bg-stone-900 text-white rounded-2xl p-8 shadow-xl flex flex-col sm:flex-row items-center justify-around gap-6 text-left">
-      <div>
-        <span class="block text-xs uppercase tracking-wider text-stone-400">Tempo médio de entrega</span>
-        <span class="text-2xl font-bold text-white">Até 24 Horas ⭐</span>
+    <div class="mt-10 bg-white rounded-3xl p-8 sm:p-10 border border-stone-200 shadow-xl grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+      <div class="flex items-start space-x-4">
+        <div class="bg-stone-100 p-3 rounded-xl text-stone-800">⏱️</div>
+        <div>
+          <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Tempo médio</span>
+          <span class="text-xl font-bold text-stone-900 block mt-1">Até 24 Horas</span>
+          <span class="text-xs text-stone-500">Agilidade e compromisso</span>
+        </div>
       </div>
-      <div class="h-px sm:h-12 w-full sm:w-px bg-stone-700"></div>
-      <div>
-        <span class="block text-xs uppercase tracking-wider text-stone-400">Custo do frete</span>
-        <span class="text-2xl font-bold text-natal-green">Grátis (PVH) 🚚</span>
+
+      <div class="flex items-start space-x-4">
+        <div class="bg-emerald-50 p-3 rounded-xl text-emerald-600">🚚</div>
+        <div>
+          <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Custo do frete</span>
+          <span class="text-xl font-bold text-emerald-700 block mt-1">Grátis (PVH)</span>
+          <span class="text-xs text-stone-500">Zero custo adicional</span>
+        </div>
       </div>
-      <div class="h-px sm:h-12 w-full sm:w-px bg-stone-700"></div>
-      <div>
-        <span class="block text-xs uppercase tracking-wider text-stone-400">Segurança</span>
-        <span class="text-2xl font-bold text-natal-gold">Envio Rastreável 🛡️</span>
+
+      <div class="flex items-start space-x-4">
+        <div class="bg-amber-50 p-3 rounded-xl text-amber-600">🛡️</div>
+        <div>
+          <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Segurança</span>
+          <span class="text-xl font-bold text-stone-900 block mt-1">Envio Rastreável</span>
+          <span class="text-xs text-stone-500">Entrega garantida</span>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Atendimento / Contato -->
-  <section id="contato" class="py-16 sm:py-20 bg-stone-900 text-white">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl font-serif font-bold">Dúvidas ou orçamento personalizado?</h2>
-      <p class="mt-4 text-stone-400 text-base">Nossa equipe está online para ajudar você a escolher as peças certas para o seu espaço.</p>
+  <section id="contato" class="py-20 bg-stone-900 text-white relative">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      <h2 class="text-3xl sm:text-4xl font-serif font-bold">Dúvidas ou orçamento personalizado?</h2>
+      <p class="mt-4 text-stone-400 text-base max-w-xl mx-auto">Nossa equipe está online para ajudar você a escolher as peças certas para o seu espaço.</p>
       
-      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="https://wa.me/5569992750699?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20árvores%20de%20Natal" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-natal-green hover:bg-green-700 text-white font-semibold rounded-lg shadow-lg transition-all space-x-2">
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://wa.me/5569992750699?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20árvores%20de%20Natal" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-10 py-5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-emerald-950/50 transition-all text-base space-x-3 cursor-pointer">
           <span>Abrir Conversa no WhatsApp</span>
         </a>
       </div>
@@ -333,9 +349,9 @@
   </section>
 
   <!-- Rodapé -->
-  <footer class="bg-black text-stone-400 py-12 border-t border-stone-800 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-      <span class="font-serif text-white font-semibold">🎄 Natal Encantado PVH</span>
+  <footer class="bg-stone-950 text-stone-500 py-12 border-t border-stone-800/80 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-sm">
+      <span class="font-serif text-white font-semibold text-base">🎄 Natal Encantado PVH</span>
       <p>Atendendo Porto Velho - RO com amor e tradição.</p>
       <span>© 2026 Todos os direitos reservados.</span>
     </div>
@@ -343,22 +359,22 @@
 
   <!-- Modal do Carrinho -->
   <div id="cart-modal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-6">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6">
       <div class="flex items-center justify-between border-b border-stone-100 pb-4">
-        <h3 class="text-xl font-serif font-bold text-stone-900">Seu Pedido</h3>
-        <button id="close-cart-modal" class="text-stone-400 hover:text-stone-600 text-lg font-bold">✕</button>
+        <h3 class="text-2xl font-serif font-bold text-stone-900">Seu Pedido</h3>
+        <button id="close-cart-modal" class="text-stone-400 hover:text-stone-600 p-2 rounded-xl hover:bg-stone-100 transition-colors text-lg font-bold cursor-pointer">✕</button>
       </div>
 
-      <div id="cart-items" class="max-h-60 overflow-y-auto space-y-4">
+      <div id="cart-items" class="max-h-60 overflow-y-auto space-y-3">
         <!-- Itens injetados via JS -->
       </div>
 
-      <div class="border-t border-stone-100 pt-4 flex justify-between items-center text-lg font-bold text-stone-900">
+      <div class="border-t border-stone-100 pt-5 flex justify-between items-center text-lg font-bold text-stone-900">
         <span>Total:</span>
-        <span id="cart-total">R$ 0,00</span>
+        <span id="cart-total" class="text-2xl text-emerald-700">R$ 0,00</span>
       </div>
 
-      <a id="checkout-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center space-x-2 py-4 bg-natal-green hover:bg-green-700 text-white font-semibold rounded-xl shadow-lg transition-all pointer-events-none opacity-50">
+      <a id="checkout-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center space-x-2 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-2xl shadow-lg transition-all pointer-events-none opacity-50 cursor-pointer">
         <span>Finalizar Compra no WhatsApp</span>
       </a>
     </div>
@@ -381,20 +397,20 @@
       let total = 0;
 
       if (cart.length === 0) {
-        itemsContainer.innerHTML = '<p class="text-center text-stone-400 py-8">Seu carrinho está vazio.</p>';
+        itemsContainer.innerHTML = '<p class="text-center text-stone-400 py-10">Seu carrinho está vazio.</p>';
         checkoutBtn.classList.add('pointer-events-none', 'opacity-50');
       } else {
         checkoutBtn.classList.remove('pointer-events-none', 'opacity-50');
         cart.forEach((item, index) => {
           total += item.price;
           const cartItem = document.createElement('div');
-          cartItem.className = 'flex items-center justify-between bg-stone-50 p-3 rounded-lg border border-stone-100';
+          cartItem.className = 'flex items-center justify-between bg-stone-50 p-4 rounded-2xl border border-stone-100';
           cartItem.innerHTML = `
             <div>
               <p class="font-semibold text-stone-900 text-sm">${item.name}</p>
-              <span class="text-xs text-stone-500">R$ ${item.price.toFixed(2).replace('.', ',')}</span>
+              <span class="text-xs text-stone-500 font-mono mt-0.5 block">R$ ${item.price.toFixed(2).replace('.', ',')}</span>
             </div>
-            <button class="remove-item text-red-500 text-xs hover:underline cursor-pointer" data-index="${index}">Remover</button>
+            <button class="remove-item text-red-600 text-xs font-semibold hover:underline bg-red-50/50 px-3 py-1.5 rounded-lg cursor-pointer transition-colors" data-index="${index}">Remover</button>
           `;
           itemsContainer.appendChild(cartItem);
         });
