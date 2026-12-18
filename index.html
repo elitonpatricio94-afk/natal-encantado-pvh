@@ -3,404 +3,466 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Natal Encantado PVH — Árvores de Natal com Frete Grátis em Porto Velho</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Natal Encantado PVH – Árvores de Natal com Frete Grátis em Porto Velho</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Cinzel', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            natal: {
+              red: '#B91C1C',
+              gold: '#D97706',
+              green: '#15803D',
+              dark: '#1C1917',
+              light: '#FAFAF9',
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #faf8f5;
-      color: #1e293b;
+    * {
+      scroll-behavior: smooth;
     }
-    h1, h2, h3, .font-display {
-      font-family: 'Montserrat', sans-serif;
+    .product-image {
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform 0.3s ease;
     }
-    .hero-gradient {
-      background: linear-gradient(135deg, #0f3d26 0%, #165b33 55%, #8b1e24 100%);
+    .group:hover .product-image {
+      transform: scale(1.05);
+    }
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
     }
   </style>
 </head>
-<body class="antialiased selection:bg-red-700 selection:text-white">
+<body class="bg-natal-light text-natal-dark font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- Faixa Superior Fixa -->
-  <div class="bg-red-700 text-white text-center py-2 px-4 text-xs sm:text-sm font-semibold tracking-wide shadow-sm">
-    🎄 ENTREGA RÁPIDA COM FRETE GRÁTIS PARA TODOS OS BAIRROS DE PORTO VELHO - RO 🚚
-  </div>
-
-  <!-- Cabeçalho -->
-  <header class="bg-white/95 backdrop-blur border-b border-stone-200 sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <span class="text-2xl sm:text-3xl">🎄</span>
-        <div>
-          <span class="font-display font-extrabold text-lg sm:text-xl text-emerald-900 tracking-tight block leading-none">
-            Natal Encantado <span class="text-red-700">PVH</span>
-          </span>
-          <span class="text-[11px] text-stone-500 font-medium">Porto Velho • Rondônia</span>
-        </div>
-      </div>
-      <a href="#catalogo" class="bg-emerald-800 hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-full transition shadow-sm">
-        Ver Modelos
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center space-x-2">
+        <span class="text-2xl sm:text-3xl font-serif text-natal-red font-bold">🎄 Natal Encantado</span>
+        <span class="hidden sm:inline-block text-xs font-semibold uppercase tracking-wider text-stone-500 bg-stone-100 px-2.5 py-1 rounded-full">Porto Velho</span>
       </a>
+
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-700">
+        <a href="#catalogo" class="hover:text-natal-red transition-colors">Catálogo</a>
+        <a href="#vantagens" class="hover:text-natal-red transition-colors">Diferenciais</a>
+        <a href="#entrega" class="hover:text-natal-red transition-colors">Entrega</a>
+        <a href="#contato" class="hover:text-natal-red transition-colors">Atendimento</a>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <button id="open-cart-desktop" class="relative p-2 rounded-full hover:bg-stone-100 transition-colors">
+          <svg class="w-6 h-6 text-stone-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span id="cart-count-desktop" class="absolute top-0 right-0 bg-natal-red text-white text-[11px] font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Banner Hero -->
-  <section class="hero-gradient text-white py-12 sm:py-16 px-4 relative overflow-hidden">
-    <div class="max-w-5xl mx-auto text-center relative z-10">
-      <span class="inline-flex items-center gap-1.5 bg-amber-400 text-stone-950 text-xs sm:text-sm font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full mb-5 shadow-md">
-        ✨ Estoque Limitado em Porto Velho • Frete Grátis
-      </span>
-      <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight mb-4 drop-shadow-sm">
-        Deixe sua casa pronta para o Natal sem gastar muito
-      </h1>
-      <p class="text-emerald-100 text-base sm:text-lg max-w-2xl mx-auto mb-8">
-        Árvores de Natal cheias, fáceis de montar e com base resistente. Escolha o tamanho ideal, informe seu bairro em PVH e finalize com segurança pelo Mercado Pago.
-      </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-        <a href="#catalogo" class="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 text-stone-950 font-display font-extrabold px-8 py-4 rounded-xl text-base shadow-lg transition transform hover:-translate-y-0.5">
-          ESCOLHER MINHA ÁRVORE
-        </a>
-      </div>
-      <div class="mt-8 flex flex-wrap justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-emerald-100 font-medium">
-        <span>✅ Frete Grátis em PVH (R$ 0,00)</span>
-        <span>✅ Pagamento Seguro Mercado Pago</span>
-        <span>✅ Sem burocracia no cadastro</span>
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-br from-stone-900 via-stone-800 to-stone-900 text-white py-16 sm:py-24 overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#d97706_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left">
+      <div class="max-w-3xl space-y-6">
+        <div class="inline-flex items-center space-x-2 bg-natal-red/20 border border-natal-red/30 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-natal-gold">
+          <span>Envios em até 24h</span>
+          <span>•</span>
+          <span>Frete Grátis em Porto Velho</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold tracking-tight text-white leading-tight">
+          Sua casa iluminada com a magia do Natal.
+        </h1>
+        <p class="text-base sm:text-lg text-stone-300 max-w-2xl leading-relaxed">
+          Árvores completas, decorações sofisticadas e atendimento direto em Porto Velho. Escolha seu modelo abaixo e receba tudo pronto para montar.
+        </p>
+        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-4">
+          <a href="#catalogo" class="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 bg-natal-red hover:bg-red-700 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all">
+            Ver Catálogo Completo
+          </a>
+          <a href="#contato" class="w-full sm:w-auto inline-flex justify-center items-center px-6 py-4 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg backdrop-blur-sm transition-all border border-white/20">
+            Falar com Vendedor
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Catálogo de Produtos -->
-  <main id="catalogo" class="max-w-6xl mx-auto px-4 py-12 sm:py-16">
-    <div class="text-center mb-10">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">Escolha o tamanho ideal para sua sala</h2>
-      <p class="text-stone-600 mt-2 text-sm sm:text-base">Todos os modelos acompanham pé de apoio e possuem <strong>Frete Grátis</strong> para Porto Velho.</p>
+  <!-- Catálogo -->
+  <section id="catalogo" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+      <div>
+        <h2 class="text-3xl font-serif font-bold text-natal-dark">Catálogo Natalino</h2>
+        <p class="text-stone-600 mt-1">Selecione o tamanho ideal com garantia de durabilidade e elegância.</p>
+      </div>
+
+      <div class="flex items-center space-x-2 overflow-x-auto pb-2 sm:pb-0">
+        <button class="filter-btn active-filter px-4 py-2 rounded-lg text-sm font-semibold bg-natal-red text-white transition-all shadow-sm" data-filter="all">Todos</button>
+        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all shadow-sm" data-filter="arvores">Árvores</button>
+        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all shadow-sm" data-filter="iluminacao">Iluminação</button>
+        <button class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all shadow-sm" data-filter="acessorios">Acessórios</button>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-
-      <!-- Modelo 1: 1,20m -->
-      <article class="bg-white rounded-2xl border border-stone-200 shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden">
-        <div class="relative bg-emerald-50 h-64 flex items-center justify-center overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&w=800&q=80"
-            alt="Árvore Pinheiro Clássico 1,20m"
-            class="w-full h-full object-cover"
-          />
-          <span class="absolute top-3 left-3 bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
-            🚚 Frete Grátis
-          </span>
-          <span class="absolute bottom-3 right-3 bg-stone-900/80 text-white text-xs font-bold px-2.5 py-1 rounded-md">
-            Altura: 1,20m
-          </span>
+    <!-- Grid de Produtos -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- Árvore 50cm -->
+      <article class="product-card group bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="arvores" data-title="Árvore de Natal de Mesa (50cm)" data-price="49.99">
+        <div class="relative overflow-hidden bg-stone-100">
+          <img src="https://images.unsplash.com/photo-1543589924-8a8baf3dff7d?auto=format&fit=crop&w=800&q=80" alt="Árvore de Natal de Mesa 50cm" class="product-image w-full">
+          <span class="absolute top-3 left-3 bg-stone-900/80 text-white text-xs font-semibold px-2.5 py-1 rounded backrop-blur-sm">50 cm</span>
         </div>
-        <div class="p-6 flex-1 flex flex-col">
-          <h3 class="text-xl font-extrabold text-stone-900">Pinheiro Clássico 1,20m</h3>
-          <p class="text-stone-600 text-sm mt-1.5 flex-1">
-            Compacto e charmoso. Ideal para apartamentos, escritórios, mesas laterais ou salas aconchegantes.
-          </p>
-          <div class="mt-5 pt-4 border-t border-stone-100">
-            <div class="flex items-baseline gap-2">
-              <span class="text-xs text-stone-400 line-through">R$ 79,90</span>
-              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Frete R$ 0,00</span>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-stone-900 group-hover:text-natal-red transition-colors">Árvore de Natal de Mesa</h3>
+            <p class="text-sm text-stone-500 mt-1 leading-relaxed">Compacta echarmosa, perfeita para mesas de centro, escritórios e aparadores. Fácil de montar e guardar.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
+            <div>
+              <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
+              <span class="text-xl font-bold text-stone-900">R$ 49,99</span>
             </div>
-            <div class="text-3xl font-extrabold text-stone-900 mt-1">
-              R$ 49,99
-            </div>
-            <button
-              onclick="openCheckout('Pinheiro Clássico 1,20m', 'R$ 49,99', 'https://mpago.la/1GUK8XV')"
-              class="mt-4 w-full bg-emerald-700 hover:bg-emerald-800 text-white font-display font-bold py-3.5 px-4 rounded-xl transition shadow-md cursor-pointer"
-            >
-              COMPRAR AGORA
+            <button class="buy-btn px-4 py-2.5 bg-natal-red hover:bg-red-700 text-white text-sm font-semibold rounded-lg shadow transition-all cursor-pointer">
+              Encomendar
             </button>
           </div>
         </div>
       </article>
 
-      <!-- Modelo 2: 1,50m (Mais Vendida) -->
-      <article class="bg-white rounded-2xl border-2 border-amber-400 shadow-md hover:shadow-xl transition flex flex-col overflow-hidden relative">
-        <div class="bg-amber-400 text-stone-950 text-center text-xs font-extrabold uppercase tracking-wider py-1.5">
-          ⭐ Mais Vendida em Porto Velho
+      <!-- Árvore 1.20m -->
+      <article class="product-card group bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="arvores" data-title="Pinheiro Clássico Natalino (1,20m)" data-price="69.99">
+        <div class="relative overflow-hidden bg-stone-100">
+          <img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=80" alt="Pinheiro Clássico 1,20m" class="product-image w-full">
+          <span class="absolute top-3 left-3 bg-stone-900/80 text-white text-xs font-semibold px-2.5 py-1 rounded backrop-blur-sm">1,20m</span>
         </div>
-        <div class="relative bg-emerald-50 h-64 flex items-center justify-center overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80"
-            alt="Árvore Pinheiro Imperial 1,50m"
-            class="w-full h-full object-cover"
-          />
-          <span class="absolute top-3 left-3 bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
-            🚚 Frete Grátis
-          </span>
-          <span class="absolute bottom-3 right-3 bg-stone-900/80 text-white text-xs font-bold px-2.5 py-1 rounded-md">
-            Altura: 1,50m
-          </span>
-        </div>
-        <div class="p-6 flex-1 flex flex-col">
-          <h3 class="text-xl font-extrabold text-stone-900">Pinheiro Imperial 1,50m</h3>
-          <p class="text-stone-600 text-sm mt-1.5 flex-1">
-            Equilíbrio perfeito entre altura e volume. Galhos densos que comportam pisca-pisca, bolas e laços com destaque.
-          </p>
-          <div class="mt-5 pt-4 border-t border-stone-100">
-            <div class="flex items-baseline gap-2">
-              <span class="text-xs text-stone-400 line-through">R$ 109,90</span>
-              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Frete R$ 0,00</span>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-stone-900 group-hover:text-natal-red transition-colors">Pinheiro Clássico Natalino</h3>
+            <p class="text-sm text-stone-500 mt-1 leading-relaxed">Estrutura firme e galhos volumosos que entregam o aspecto natural e tradicional do natal em qualquer sala.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
+            <div>
+              <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
+              <span class="text-xl font-bold text-stone-900">R$ 69,99</span>
             </div>
-            <div class="text-3xl font-extrabold text-stone-900 mt-1">
-              R$ 69,99
-            </div>
-            <button
-              onclick="openCheckout('Pinheiro Imperial 1,50m', 'R$ 69,99', 'https://mpago.la/1AV61yw')"
-              class="mt-4 w-full bg-red-700 hover:bg-red-800 text-white font-display font-bold py-3.5 px-4 rounded-xl transition shadow-md cursor-pointer"
-            >
-              COMPRAR AGORA
+            <button class="buy-btn px-4 py-2.5 bg-natal-red hover:bg-red-700 text-white text-sm font-semibold rounded-lg shadow transition-all cursor-pointer">
+              Encomendar
             </button>
           </div>
         </div>
       </article>
 
-      <!-- Modelo 3: 1,80m (Linha Premium) -->
-      <article class="bg-white rounded-2xl border border-stone-200 shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden">
-        <div class="relative bg-emerald-50 h-64 flex items-center justify-center overflow-hidden">
-          <img
-            src="https://images.unsplash.com/photo-1576919228236-a097c32a5cd4?auto=format&fit=crop&w=800&q=80"
-            alt="Árvore Pinheiro Canadá Luxo 1,80m"
-            class="w-full h-full object-cover"
-          />
-          <span class="absolute top-3 left-3 bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
-            🚚 Frete Grátis
-          </span>
-          <span class="absolute top-3 right-3 bg-stone-900 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full shadow">
-            👑 Linha Premium
-          </span>
-          <span class="absolute bottom-3 right-3 bg-stone-900/80 text-white text-xs font-bold px-2.5 py-1 rounded-md">
-            Altura: 1,80m
-          </span>
+      <!-- Árvore 1.60m -->
+      <article class="product-card group bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="arvores" data-title="Árvore Imperial Densa (1,60m)" data-price="99.99">
+        <div class="relative overflow-hidden bg-stone-100">
+          <img src="https://images.unsplash.com/photo-1576703588725-d975a5e3e29f?auto=format&fit=crop&w=800&q=80" alt="Árvore Imperial 1,60m" class="product-image w-full">
+          <span class="absolute top-3 left-3 bg-natal-gold text-stone-900 text-xs font-bold px-2.5 py-1 rounded backrop-blur-sm">Destaque</span>
+          <span class="absolute top-3 right-3 bg-stone-900/80 text-white text-xs font-semibold px-2.5 py-1 rounded backrop-blur-sm">1,60m</span>
         </div>
-        <div class="p-6 flex-1 flex flex-col">
-          <h3 class="text-xl font-extrabold text-stone-900">Pinheiro Canadá Luxo 1,80m</h3>
-          <p class="text-stone-600 text-sm mt-1.5 flex-1">
-            Tamanho grande e imponente para transformar sua sala. Estrutura reforçada e visual super volumoso.
-          </p>
-          <div class="mt-5 pt-4 border-t border-stone-100">
-            <div class="flex items-baseline gap-2">
-              <span class="text-xs text-stone-400 line-through">R$ 159,90</span>
-              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Frete R$ 0,00</span>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-stone-900 group-hover:text-natal-red transition-colors">Árvore Imperial Densa</h3>
+            <p class="text-sm text-stone-500 mt-1 leading-relaxed">Nossa opção principal mais chamativa. Altura imponente, galhos densos e acabamento premium para destacar sua decoração.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
+            <div>
+              <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
+              <span class="text-xl font-bold text-stone-900">R$ 99,99</span>
             </div>
-            <div class="text-3xl font-extrabold text-stone-900 mt-1">
-              R$ 99,99
-            </div>
-            <button
-              onclick="openCheckout('Pinheiro Canadá Luxo 1,80m', 'R$ 99,99', 'https://mpago.la/2cHJwo1')"
-              class="mt-4 w-full bg-emerald-700 hover:bg-emerald-800 text-white font-display font-bold py-3.5 px-4 rounded-xl transition shadow-md cursor-pointer"
-            >
-              COMPRAR AGORA
+            <button class="buy-btn px-4 py-2.5 bg-natal-red hover:bg-red-700 text-white text-sm font-semibold rounded-lg shadow transition-all cursor-pointer">
+              Encomendar
             </button>
           </div>
         </div>
       </article>
 
+      <!-- Cortina de LED -->
+      <article class="product-card group bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="iluminacao" data-title="Cortina de LED Cascata (3m x 3m)" data-price="89.90">
+        <div class="relative overflow-hidden bg-stone-100">
+          <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80" alt="Cortina de LED" class="product-image w-full">
+          <span class="absolute top-3 left-3 bg-stone-900/80 text-white text-xs font-semibold px-2.5 py-1 rounded backrop-blur-sm">LED</span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-stone-900 group-hover:text-natal-red transition-colors">Cortina de LED Cascata</h3>
+            <p class="text-sm text-stone-500 mt-1 leading-relaxed">3 metros de comprimento. Luz branco quente que cria um efeito aconchegante e luxuoso na parede ou janela.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
+            <div>
+              <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
+              <span class="text-xl font-bold text-stone-900">R$ 89,90</span>
+            </div>
+            <button class="buy-btn px-4 py-2.5 bg-natal-red hover:bg-red-700 text-white text-sm font-semibold rounded-lg shadow transition-all cursor-pointer">
+              Encomendar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Kit Bolas Natalinas -->
+      <article class="product-card group bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="acessorios" data-title="Kit 30 Bolas Natalinas Rosé Gold" data-price="59.90">
+        <div class="relative overflow-hidden bg-stone-100">
+          <img src="https://images.unsplash.com/photo-1579606779506-654fe525997b?auto=format&fit=crop&w=800&q=80" alt="Kit de Bolas" class="product-image w-full">
+          <span class="absolute top-3 left-3 bg-stone-900/80 text-white text-xs font-semibold px-2.5 py-1 rounded backrop-blur-sm">Kit</span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-stone-900 group-hover:text-natal-red transition-colors">Kit 30 Bolas Natalinas</h3>
+            <p class="text-sm text-stone-500 mt-1 leading-relaxed">Acabamento misto (fosco, brilho e glitter). Variedade de tamanhos para cobrir perfeitamente árvores a partir de 1,20m.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
+            <div>
+              <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
+              <span class="text-xl font-bold text-stone-900">R$ 59,90</span>
+            </div>
+            <button class="buy-btn px-4 py-2.5 bg-natal-red hover:bg-red-700 text-white text-sm font-semibold rounded-lg shadow transition-all cursor-pointer">
+              Encomendar
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Estrela Ponteira -->
+      <article class="product-card group bg-white rounded-xl border border-stone-200 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="acessorios" data-title="Ponteira Estrela Iluminada" data-price="39.90">
+        <div class="relative overflow-hidden bg-stone-100">
+          <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80" alt="Ponteira Estrela" class="product-image w-full">
+          <span class="absolute top-3 left-3 bg-stone-900/80 text-white text-xs font-semibold px-2.5 py-1 rounded backrop-blur-sm">Topo</span>
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-stone-900 group-hover:text-natal-red transition-colors">Ponteira Estrela Iluminada</h3>
+            <p class="text-sm text-stone-500 mt-1 leading-relaxed">O toque final indispensável. Estrela com iluminação interna suave que coroa o topo da sua árvore com elegância.</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-stone-100 flex items-center justify-between">
+            <div>
+              <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
+              <span class="text-xl font-bold text-stone-900">R$ 39,90</span>
+            </div>
+            <button class="buy-btn px-4 py-2.5 bg-natal-red hover:bg-red-700 text-white text-sm font-semibold rounded-lg shadow transition-all cursor-pointer">
+              Encomendar
+            </button>
+          </div>
+        </div>
+      </article>
     </div>
-  </main>
+  </section>
+
+  <!-- Diferenciais -->
+  <section id="vantagens" class="bg-stone-100 py-16 sm:py-20 border-y border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+      <h2 class="text-3xl font-serif font-bold text-stone-900">Qualidade de especialista</h2>
+      <p class="mt-4 text-stone-600 leading-relaxed">
+        Não vendemos apenas itens soltos. Nosso foco é garantir que você receba um conjunto harmônico, testado e pronto para transformar sua sala com o mínimo de esforço.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12 text-left">
+        <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+          <div class="w-12 h-12 bg-natal-red/10 text-natal-red rounded-lg flex items-center justify-center font-bold mb-4 text-lg">01</div>
+          <h3 class="font-bold text-stone-900 text-lg">Montagem Rápida</h3>
+          <p class="text-sm text-stone-600 mt-2">Árvores com base firme e galhos articulados que abrem em minutos sem complicação.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+          <div class="w-12 h-12 bg-natal-gold/10 text-natal-gold rounded-lg flex items-center justify-center font-bold mb-4 text-lg">02</div>
+          <h3 class="font-bold text-stone-900 text-lg">Fios Ocultos</h3>
+          <p class="text-sm text-stone-600 mt-2">Iluminação selecionada para se mesclar à folhagem, mantendo o visual limpo e profissional.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+          <div class="w-12 h-12 bg-natal-green/10 text-natal-green rounded-lg flex items-center justify-center font-bold mb-4 text-lg">03</div>
+          <h3 class="font-bold text-stone-900 text-lg">Durabilidade</h3>
+          <p class="text-sm text-stone-600 mt-2">Materiais resistentes que não soltam cerdas facilmente e podem ser guardados para os próximos natais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Política de Entrega -->
+  <section id="entrega" class="py-16 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <span class="text-xs font-semibold uppercase tracking-wider text-natal-green bg-green-50 px-3 py-1 rounded-full border border-green-200">Entrega Local</span>
+    <h2 class="text-3xl font-serif font-bold text-stone-900 mt-4">Frete Grátis em Porto Velho</h2>
+    <p class="mt-4 text-stone-600 text-base sm:text-lg leading-relaxed">
+      Atendemos todos os bairros de Porto Velho com entrega expressa. Confirmou o pedido, nossa equipe organiza o envio direto para o seu endereço. Nada de caixas esperando semanas ou fretes abusivos.
+    </p>
+
+    <div class="mt-8 bg-stone-900 text-white rounded-2xl p-8 shadow-xl flex flex-col sm:flex-row items-center justify-around gap-6 text-left">
+      <div>
+        <span class="block text-xs uppercase tracking-wider text-stone-400">Tempo médio de entrega</span>
+        <span class="text-2xl font-bold text-white">Até 24 Horas ⭐</span>
+      </div>
+      <div class="h-px sm:h-12 w-full sm:w-px bg-stone-700"></div>
+      <div>
+        <span class="block text-xs uppercase tracking-wider text-stone-400">Custo do frete</span>
+        <span class="text-2xl font-bold text-natal-green">Grátis (PVH) 🚚</span>
+      </div>
+      <div class="h-px sm:h-12 w-full sm:w-px bg-stone-700"></div>
+      <div>
+        <span class="block text-xs uppercase tracking-wider text-stone-400">Segurança</span>
+        <span class="text-2xl font-bold text-natal-gold">Envio Rastreável 🛡️</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Atendimento / Contato -->
+  <section id="contato" class="py-16 sm:py-20 bg-stone-900 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-serif font-bold">Dúvidas ou orçamento personalizado?</h2>
+      <p class="mt-4 text-stone-400 text-base">Nossa equipe está online para ajudar você a escolher as peças certas para o seu espaço.</p>
+      
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://wa.me/5569992750699?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20árvores%20de%20Natal" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 bg-natal-green hover:bg-green-700 text-white font-semibold rounded-lg shadow-lg transition-all space-x-2">
+          <span>Abrir Conversa no WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- Rodapé -->
-  <footer class="bg-stone-900 text-stone-300 py-10 px-4 mt-8">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <div>
-        <p class="font-display font-bold text-white text-lg">🎄 Natal Encantado PVH</p>
-        <p class="text-xs text-stone-400 mt-1">Entrega local exclusiva com Frete Grátis para Porto Velho - RO.</p>
-      </div>
-      <div class="text-xs text-stone-400">
-        Pagamentos processados com segurança via <span class="text-sky-400 font-semibold">Mercado Pago</span>.
-      </div>
+  <footer class="bg-black text-stone-400 py-12 border-t border-stone-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <span class="font-serif text-white font-semibold">🎄 Natal Encantado PVH</span>
+      <p>Atendendo Porto Velho - RO com amor e tradição.</p>
+      <span>© 2026 Todos os direitos reservados.</span>
     </div>
   </footer>
 
-  <!-- Modal de Checkout Rápido -->
-  <div id="checkoutModal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative my-auto">
-      <button onclick="closeCheckout()" aria-label="Fechar" class="absolute top-4 right-4 text-stone-400 hover:text-stone-700 text-2xl font-bold leading-none cursor-pointer">
-        &times;
-      </button>
-
-      <div class="mb-5">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
-          Entrega Grátis em Porto Velho
-        </span>
-        <h3 class="text-xl font-extrabold text-stone-900 mt-2">Finalizar Pedido</h3>
-        <div class="mt-3 p-3.5 bg-stone-50 rounded-xl border border-stone-200 flex items-center justify-between">
-          <div>
-            <p id="modalProductName" class="font-bold text-stone-900 text-sm sm:text-base"></p>
-            <p class="text-xs text-emerald-700 font-semibold mt-0.5">Frete PVH: GRÁTIS (R$ 0,00)</p>
-          </div>
-          <span id="modalProductPrice" class="font-display font-extrabold text-lg text-red-700"></span>
-        </div>
+  <!-- Modal do Carrinho -->
+  <div id="cart-modal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-6">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-4">
+        <h3 class="text-xl font-serif font-bold text-stone-900">Seu Pedido</h3>
+        <button id="close-cart-modal" class="text-stone-400 hover:text-stone-600 text-lg font-bold">✕</button>
       </div>
 
-      <!-- Acesso Rápido (Sem liberação por e-mail) -->
-      <div class="mb-5">
-        <p class="text-xs font-bold text-stone-700 uppercase tracking-wide mb-2">1. Identificação Rápida (sem senha ou e-mail)</p>
-        <div class="grid grid-cols-2 gap-2.5 mb-3">
-          <button type="button" onclick="quickFill('Google')" class="flex items-center justify-center gap-2 border border-stone-300 hover:bg-stone-50 py-2.5 px-3 rounded-xl text-xs font-bold text-stone-700 transition cursor-pointer">
-            <span>G</span> Entrar com Google
-          </button>
-          <button type="button" onclick="quickFill('WhatsApp')" class="flex items-center justify-center gap-2 border border-emerald-300 bg-emerald-50/60 hover:bg-emerald-50 py-2.5 px-3 rounded-xl text-xs font-bold text-emerald-800 transition cursor-pointer">
-            <span>💬</span> Usar WhatsApp
-          </button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Seu Nome *</label>
-            <input id="customerName" type="text" required placeholder="Ex: Maria Silva" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">WhatsApp para entrega *</label>
-            <input id="customerPhone" type="tel" required placeholder="(69) 99999-9999" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600" />
-          </div>
-        </div>
+      <div id="cart-items" class="max-h-60 overflow-y-auto space-y-4">
+        <!-- Itens injetados via JS -->
       </div>
 
-      <!-- Endereço em Porto Velho -->
-      <form id="checkoutForm" onsubmit="proceedToPayment(event)" class="space-y-3">
-        <p class="text-xs font-bold text-stone-700 uppercase tracking-wide">2. Endereço de Entrega (Porto Velho - RO)</p>
+      <div class="border-t border-stone-100 pt-4 flex justify-between items-center text-lg font-bold text-stone-900">
+        <span>Total:</span>
+        <span id="cart-total">R$ 0,00</span>
+      </div>
 
-        <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1">Bairro em Porto Velho *</label>
-          <select id="bairroSelect" required class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-emerald-600">
-            <option value="">Selecione seu bairro...</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-3 gap-3">
-          <div class="col-span-2">
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Rua / Avenida *</label>
-            <input id="streetInput" type="text" required placeholder="Nome da rua" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Número *</label>
-            <input id="numberInput" type="text" required placeholder="Nº" class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600" />
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between">
-          <label class="inline-flex items-center gap-2 text-xs font-medium text-stone-700 cursor-pointer">
-            <input id="snCheckbox" type="checkbox" onchange="toggleSN()" class="rounded border-stone-300 text-emerald-700 focus:ring-emerald-600" />
-            Casa sem número (S/N)
-          </label>
-          <span class="text-[11px] text-emerald-700 font-bold">Frete Grátis confirmado</span>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1">Ponto de referência (opcional)</label>
-          <input id="refInput" type="text" placeholder="Ex: Próximo ao mercado, portão verde..." class="w-full border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-emerald-600" />
-        </div>
-
-        <button type="submit" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-display font-extrabold py-3.5 px-4 rounded-xl text-sm sm:text-base shadow-lg transition cursor-pointer mt-2">
-          IR PARA PAGAMENTO (MERCADO PAGO) →
-        </button>
-      </form>
+      <a id="checkout-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center space-x-2 py-4 bg-natal-green hover:bg-green-700 text-white font-semibold rounded-xl shadow-lg transition-all pointer-events-none opacity-50">
+        <span>Finalizar Compra no WhatsApp</span>
+      </a>
     </div>
   </div>
 
+  <!-- Lógica do Carrinho & Interatividade -->
   <script>
-    // 70 bairros de Porto Velho - RO
-    const bairrosPVH = [
-      "Aeroclube", "Agenor de Carvalho", "Airton Senna", "Alphaville", "Aponiã",
-      "Areia Branca", "Arigolândia", "Areal", "Baixa da União", "Bairro Novo",
-      "Belmont", "Brasil Novo", "Buritis", "Caladinho", "Cascalheira",
-      "Castanheira", "Centro", "Cidade do Lobo", "Cidade Jardim", "Cidade Nova",
-      "Cohab", "Conceição", "Costa e Silva", "Cuniã", "Eletronorte",
-      "Embratel", "Escola de Polícia", "Esperança da Comunidade", "Flodoaldo Pontes Pinto", "Floresta",
-      "Igarapé", "Industrial", "Jardim América", "Jardim Eldorado", "Jardim Santana",
-      "JK", "Juscelino Kubitschek", "Lagoa", "Lagoinha", "Liberdade",
-      "Maringá", "Mariana", "Marcos Freire", "Mato Grosso", "Militar",
-      "Mocambo", "Nacional", "Nossa Senhora das Graças", "Nova Esperança", "Nova Floresta",
-      "Novo Horizonte", "Olaria", "Olavo Pires", "Panair", "Pedrinhas",
-      "Planalto", "Pôr do Sol", "Rio Madeira", "Roque", "Santa Bárbara",
-      "São Cristóvão", "São Francisco", "São João Bosco", "São Sebastião", "Setor Industrial",
-      "Socialista", "Tancredo Neves", "Teixeirão", "Tiradentes", "Três Marias",
-      "Triângulo", "Tucumanzal", "Ulisses Guimarães", "Vila Tupi"
-    ].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    const itemsContainer = document.getElementById('cart-items');
+    const totalElement = document.getElementById('cart-total');
+    const cartCountDesktop = document.getElementById('cart-count-desktop');
+    const openCartBtn = document.getElementById('open-cart-desktop');
+    const closeCartModalBtn = document.getElementById('close-cart-modal');
+    const cartModal = document.getElementById('cart-modal');
+    const checkoutBtn = document.getElementById('checkout-btn');
 
-    const bairroSelect = document.getElementById('bairroSelect');
-    bairrosPVH.forEach(bairro => {
-      const opt = document.createElement('option');
-      opt.value = bairro;
-      opt.textContent = bairro;
-      bairroSelect.appendChild(opt);
+    let cart = [];
+
+    function updateCart() {
+      itemsContainer.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = '<p class="text-center text-stone-400 py-8">Seu carrinho está vazio.</p>';
+        checkoutBtn.classList.add('pointer-events-none', 'opacity-50');
+      } else {
+        checkoutBtn.classList.remove('pointer-events-none', 'opacity-50');
+        cart.forEach((item, index) => {
+          total += item.price;
+          const cartItem = document.createElement('div');
+          cartItem.className = 'flex items-center justify-between bg-stone-50 p-3 rounded-lg border border-stone-100';
+          cartItem.innerHTML = `
+            <div>
+              <p class="font-semibold text-stone-900 text-sm">${item.name}</p>
+              <span class="text-xs text-stone-500">R$ ${item.price.toFixed(2).replace('.', ',')}</span>
+            </div>
+            <button class="remove-item text-red-500 text-xs hover:underline cursor-pointer" data-index="${index}">Remover</button>
+          `;
+          itemsContainer.appendChild(cartItem);
+        });
+      }
+
+      totalElement.textContent = \`R$ \${total.toFixed(2).replace('.', ',')}\`;
+      cartCountDesktop.textContent = cart.length;
+
+      // Monta a URL do WhatsApp
+      if (cart.length > 0) {
+        const itemNames = cart.map(i => i.name).join(', ');
+        const message = \`Olá! Gostaria de encomendar:\n\n* \${itemNames}\n\nO valor total é R$ \${total.toFixed(2).replace('.', ',')}. Pode verificar a entrega para mim?\`;
+        const whatsappUrl = \`https://wa.me/5569992750699?text=\${encodeURIComponent(message)}\`;
+        checkoutBtn.href = whatsappUrl;
+      }
+    }
+
+    document.querySelectorAll('.buy-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const card = e.target.closest('.product-card');
+        const name = card.dataset.title;
+        const price = parseFloat(card.dataset.price);
+
+        cart.push({ name, price });
+        updateCart();
+        cartModal.classList.remove('hidden');
+        cartModal.classList.add('flex');
+      });
     });
 
-    let currentPaymentLink = '';
-
-    function openCheckout(name, price, link) {
-      document.getElementById('modalProductName').textContent = name;
-      document.getElementById('modalProductPrice').textContent = price;
-      currentPaymentLink = link;
-      const modal = document.getElementById('checkoutModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeCheckout() {
-      const modal = document.getElementById('checkoutModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function quickFill(provider) {
-      const nameInput = document.getElementById('customerName');
-      const phoneInput = document.getElementById('customerPhone');
-      if (!nameInput.value) {
-        nameInput.focus();
-      } else if (!phoneInput.value) {
-        phoneInput.focus();
+    itemsContainer.addEventListener('click', (e) => {
+      if (e.target.classList.contains('remove-item')) {
+        const index = parseInt(e.target.dataset.index);
+        cart.splice(index, 1);
+        updateCart();
       }
-      alert(`Acesso rápido via ${provider} ativado! Preencha seu nome, WhatsApp e endereço em Porto Velho para continuar sem precisar confirmar e-mail.`);
-    }
+    });
 
-    function toggleSN() {
-      const isSN = document.getElementById('snCheckbox').checked;
-      const numInput = document.getElementById('numberInput');
-      if (isSN) {
-        numInput.value = 'S/N';
-        numInput.readOnly = true;
-        numInput.classList.add('bg-stone-100');
-      } else {
-        numInput.value = '';
-        numInput.readOnly = false;
-        numInput.classList.remove('bg-stone-100');
-      }
-    }
+    openCartBtn.addEventListener('click', () => {
+      cartModal.classList.remove('hidden');
+      cartModal.classList.add('flex');
+    });
 
-    function proceedToPayment(event) {
-      event.preventDefault();
-      const name = document.getElementById('customerName').value.trim();
-      const phone = document.getElementById('customerPhone').value.trim();
-      const bairro = document.getElementById('bairroSelect').value;
-      const street = document.getElementById('streetInput').value.trim();
-      const number = document.getElementById('numberInput').value.trim();
+    closeCartModalBtn.addEventListener('click', () => {
+      cartModal.classList.add('hidden');
+      cartModal.classList.remove('flex');
+    });
 
-      if (!name || !phone || !bairro || !street || !number) {
-        alert('Por favor, preencha todos os campos obrigatórios de entrega.');
-        return;
-      }
+    // Filtro do Catálogo
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-natal-red', 'text-white');
+          b.classList.add('bg-white', 'text-stone-600');
+        });
+        e.target.classList.add('bg-natal-red', 'text-white');
+        e.target.classList.remove('bg-white', 'text-stone-600');
 
-      // Salva localmente os dados do pedido antes de redirecionar ao Mercado Pago
-      const orderData = {
-        produto: document.getElementById('modalProductName').textContent,
-        valor: document.getElementById('modalProductPrice').textContent,
-        cliente: name,
-        whatsapp: phone,
-        endereco: `${street}, ${number} - Bairro ${bairro}, Porto Velho - RO`,
-        referencia: document.getElementById('refInput').value.trim(),
-        data: new Date().toLocaleString('pt-BR')
-      };
-      localStorage.setItem('ultimoPedidoNatalPVH', JSON.stringify(orderData));
-
-      // Redireciona diretamente para o link do Mercado Pago do modelo escolhido
-      window.location.href = currentPaymentLink;
-    }
+        const filter = e.target.dataset.filter;
+        document.querySelectorAll('.product-card').forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
   </script>
 </body>
 </html>
