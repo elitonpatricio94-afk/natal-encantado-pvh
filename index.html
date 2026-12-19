@@ -1,484 +1,476 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Natal Encantado PVH – Árvores de Natal com Frete Grátis em Porto Velho</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['Cinzel', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            natal: {
-              red: '#991B1B',
-              gold: '#B45309',
-              green: '#065F46',
-              dark: '#1C1917',
-              light: '#FAF9F6',
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    * {
-      scroll-behavior: smooth;
-    }
-    .product-image {
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .group:hover .product-image {
-      transform: scale(1.08);
-    }
-    .modal-backdrop {
-      background: rgba(15, 23, 42, 0.75);
-      backdrop-filter: blur(8px);
-    }
-  </style>
-</head>
-<body class="bg-natal-light text-natal-dark font-sans antialiased min-h-screen flex flex-col selection:bg-natal-red selection:text-white">
+ FUTEBOL 2027
 
-  <!-- Header -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-      <a href="#" class="flex items-center space-x-3">
-        <span class="text-2xl sm:text-3xl font-serif text-natal-red font-bold tracking-tight">🎄 Natal Encantado</span>
-        <span class="hidden sm:inline-block text-xs font-semibold uppercase tracking-wider text-natal-gold bg-amber-50 border border-amber-200/60 px-3 py-1 rounded-full">Porto Velho</span>
-      </a>
+Atue como um Desenvolvedor Full Stack Sênior, Arquiteto de Software e Especialista em Segurança de Aplicações.
 
-      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-600">
-        <a href="#catalogo" class="hover:text-natal-red transition-colors">Catálogo</a>
-        <a href="#vantagens" class="hover:text-natal-red transition-colors">Diferenciais</a>
-        <a href="#entrega" class="hover:text-natal-red transition-colors">Entrega</a>
-        <a href="#contato" class="hover:text-natal-red transition-colors">Atendimento</a>
-      </nav>
+Crie um projeto completo, profissional e funcional chamado FUTEBOL 2027, utilizando Next.js com App Router, TypeScript, Tailwind CSS e Supabase.
 
-      <div class="flex items-center space-x-3">
-        <button id="open-cart-desktop" class="relative p-2.5 rounded-xl text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-          </svg>
-          <span id="cart-count-desktop" class="absolute -top-1 -right-1 bg-natal-red text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-xs">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
+O sistema deverá ser uma plataforma esportiva com acesso gratuito limitado e acesso Premium mediante pagamento único de R$ 1,00.
 
-  <!-- Hero Section -->
-  <section class="relative bg-gradient-to-br from-stone-900 via-stone-800 to-stone-950 text-white py-20 lg:py-28 overflow-hidden">
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl space-y-8">
-        <div class="inline-flex items-center space-x-2 bg-natal-red/30 border border-natal-red/40 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest text-amber-300">
-          <span>Envios em até 24h</span>
-          <span>•</span>
-          <span>Frete Grátis em Porto Velho</span>
-        </div>
-        
-        <h1 class="text-4xl sm:text-6xl font-serif font-extrabold tracking-tight text-white leading-[1.1]">
-          Sua casa iluminada com a magia do Natal.
-        </h1>
-        
-        <p class="text-base sm:text-lg text-stone-300 max-w-2xl leading-relaxed">
-          Árvores completas de alto padrão com galhos articulados e volumosos, iluminação aconchegante e entrega expressa em toda Porto Velho. Escolha seu modelo abaixo, adicione ao carrinho e encomende.
-        </p>
+1. IDENTIDADE VISUAL
 
-        <div class="pt-2 flex flex-col sm:flex-row items-center justify-start gap-4">
-          <a href="#catalogo" class="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 bg-natal-red hover:bg-red-800 text-white font-semibold rounded-xl shadow-lg hover:shadow-red-900/40 transition-all cursor-pointer">
-            Ver Catálogo Completo
-          </a>
-          <a href="#contato" class="w-full sm:w-auto inline-flex justify-center items-center px-8 py-4 bg-white/10 hover:bg-white/15 text-white font-semibold rounded-xl backdrop-blur-md transition-all border border-white/20 cursor-pointer">
-            Consultar Vendedor
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+Crie uma identidade visual moderna, inspirada nas cores tradicionais do Flamengo, sem utilizar escudo ou elementos oficiais sem autorização.
 
-  <!-- Catálogo -->
-  <section id="catalogo" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-      <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-natal-red bg-red-50 px-3 py-1 rounded-md border border-red-100">Catálogo Oficial</span>
-        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-stone-900 mt-2">Árvores de Natal Disponíveis</h2>
-        <p class="text-stone-600 mt-2">Selecione o tamanho ideal com garantia de durabilidade e galhos volumosos.</p>
-      </div>
+Cores:
 
-      <div class="flex items-center space-x-2 overflow-x-auto pb-2 md:pb-0">
-        <button class="filter-btn active-filter px-5 py-2.5 rounded-xl text-sm font-semibold bg-natal-red text-white transition-all shadow-xs cursor-pointer" data-filter="all">Todos</button>
-        <button class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all shadow-xs cursor-pointer" data-filter="arvores">Árvores</button>
-        <button class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all shadow-xs cursor-pointer" data-filter="iluminacao">Iluminação</button>
-        <button class="filter-btn px-5 py-2.5 rounded-xl text-sm font-semibold bg-white border border-stone-200 text-stone-600 hover:bg-stone-50 transition-all shadow-xs cursor-pointer" data-filter="acessorios">Acessórios</button>
-      </div>
-    </div>
+- Vermelho principal: #D50000.
+- Preto: #080808.
+- Cinza escuro: #171717.
+- Branco: #FFFFFF.
 
-    <!-- Grid de Produtos -->
-    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <!-- Árvore 50cm - R$ 49.99 -->
-      <article class="product-card group bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="arvores" data-title="Árvore de Natal de Mesa (50cm)" data-price="49.99">
-        <div class="relative overflow-hidden bg-stone-100">
-          <img src="https://images.unsplash.com/photo-1607599131821-3d7f9f25fe73?auto=format&fit=crop&w=800&q=80" alt="Árvore de Natal de Mesa 50cm" class="product-image w-full">
-          <span class="absolute top-4 left-4 bg-stone-900/90 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">50 cm</span>
-        </div>
-        <div class="p-6 flex-1 flex flex-col justify-between">
-          <div>
-            <h3 class="text-xl font-bold text-stone-900 group-hover:text-natal-red transition-colors">Árvore de Natal de Mesa</h3>
-            <p class="text-sm text-stone-500 mt-2 leading-relaxed">Compacta e charmosa, perfeita para mesas de centro, escritórios e aparadores. Fácil de montar e guardar.</p>
-          </div>
-          <div class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
-              <span class="text-2xl font-bold text-stone-900">R$ 49,99</span>
-            </div>
-            <button class="buy-btn px-5 py-3 bg-natal-red hover:bg-red-800 text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer">
-              Adicionar ao Carrinho
-            </button>
-          </div>
-        </div>
-      </article>
+Características:
 
-      <!-- Árvore 1.20m - R$ 69.99 -->
-      <article class="product-card group bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="arvores" data-title="Pinheiro Clássico Natalino (1,20m)" data-price="69.99">
-        <div class="relative overflow-hidden bg-stone-100">
-          <img src="https://images.unsplash.com/photo-1579606779506-654fe525997b?auto=format&fit=crop&w=800&q=80" alt="Pinheiro Clássico 1,20m" class="product-image w-full">
-          <span class="absolute top-4 left-4 bg-stone-900/90 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">1,20m</span>
-        </div>
-        <div class="p-6 flex-1 flex flex-col justify-between">
-          <div>
-            <h3 class="text-xl font-bold text-stone-900 group-hover:text-natal-red transition-colors">Pinheiro Clássico Natalino</h3>
-            <p class="text-sm text-stone-500 mt-2 leading-relaxed">Estrutura firme e galhos volumosos que entregam o aspecto natural e tradicional do natal em qualquer sala.</p>
-          </div>
-          <div class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
-              <span class="text-2xl font-bold text-stone-900">R$ 69,99</span>
-            </div>
-            <button class="buy-btn px-5 py-3 bg-natal-red hover:bg-red-800 text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer">
-              Adicionar ao Carrinho
-            </button>
-          </div>
-        </div>
-      </article>
+- Interface profissional e moderna.
+- Design responsivo para celulares e computadores.
+- Menu lateral no desktop.
+- Navegação inferior no celular.
+- Animações suaves.
+- Cards esportivos modernos.
+- Tipografia legível.
+- Aparência de plataforma esportiva premium.
 
-      <!-- Árvore 1.60m - R$ 99.99 -->
-      <article class="product-card group bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="arvores" data-title="Árvore Imperial Densa (1,60m)" data-price="99.99">
-        <div class="relative overflow-hidden bg-stone-100">
-          <img src="https://images.unsplash.com/photo-1543589924-8a8baf3dff7d?auto=format&fit=crop&w=800&q=80" alt="Árvore Imperial 1,60m" class="product-image w-full">
-          <span class="absolute top-4 left-4 bg-natal-gold text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Destaque</span>
-          <span class="absolute top-4 right-4 bg-stone-900/90 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">1,60m</span>
-        </div>
-        <div class="p-6 flex-1 flex flex-col justify-between">
-          <div>
-            <h3 class="text-xl font-bold text-stone-900 group-hover:text-natal-red transition-colors">Árvore Imperial Densa</h3>
-            <p class="text-sm text-stone-500 mt-2 leading-relaxed">Nossa opção principal mais chamativa. Altura imponente, galhos densos e acabamento premium para destacar sua decoração.</p>
-          </div>
-          <div class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
-              <span class="text-2xl font-bold text-stone-900">R$ 99,99</span>
-            </div>
-            <button class="buy-btn px-5 py-3 bg-natal-red hover:bg-red-800 text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer">
-              Adicionar ao Carrinho
-            </button>
-          </div>
-        </div>
-      </article>
+Nome da plataforma: FUTEBOL 2027.
 
-      <!-- Cortina de LED -->
-      <article class="product-card group bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="iluminacao" data-title="Cortina de LED Cascata (3m x 3m)" data-price="89.90">
-        <div class="relative overflow-hidden bg-stone-100">
-          <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80" alt="Cortina de LED" class="product-image w-full">
-          <span class="absolute top-4 left-4 bg-stone-900/90 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">LED</span>
-        </div>
-        <div class="p-6 flex-1 flex flex-col justify-between">
-          <div>
-            <h3 class="text-xl font-bold text-stone-900 group-hover:text-natal-red transition-colors">Cortina de LED Cascata</h3>
-            <p class="text-sm text-stone-500 mt-2 leading-relaxed">3 metros de comprimento. Luz branco quente que cria um efeito aconchegante e luxuoso na parede ou janela.</p>
-          </div>
-          <div class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
-              <span class="text-2xl font-bold text-stone-900">R$ 89,90</span>
-            </div>
-            <button class="buy-btn px-5 py-3 bg-natal-red hover:bg-red-800 text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer">
-              Adicionar ao Carrinho
-            </button>
-          </div>
-        </div>
-      </article>
+2. TECNOLOGIAS
 
-      <!-- Kit Bolas Natalinas -->
-      <article class="product-card group bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="acessorios" data-title="Kit 30 Bolas Natalinas Rosé Gold" data-price="59.90">
-        <div class="relative overflow-hidden bg-stone-100">
-          <img src="https://images.unsplash.com/photo-1579606779506-654fe525997b?auto=format&fit=crop&w=800&q=80" alt="Kit de Bolas" class="product-image w-full">
-          <span class="absolute top-4 left-4 bg-stone-900/90 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Kit</span>
-        </div>
-        <div class="p-6 flex-1 flex flex-col justify-between">
-          <div>
-            <h3 class="text-xl font-bold text-stone-900 group-hover:text-natal-red transition-colors">Kit 30 Bolas Natalinas</h3>
-            <p class="text-sm text-stone-500 mt-2 leading-relaxed">Acabamento misto (fosco, brilho e glitter). Variedade de tamanhos para cobrir perfeitamente árvores a partir de 1,20m.</p>
-          </div>
-          <div class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
-              <span class="text-2xl font-bold text-stone-900">R$ 59,90</span>
-            </div>
-            <button class="buy-btn px-5 py-3 bg-natal-red hover:bg-red-800 text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer">
-              Adicionar ao Carrinho
-            </button>
-          </div>
-        </div>
-      </article>
+Frontend:
 
-      <!-- Estrela Ponteira -->
-      <article class="product-card group bg-white rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-xl transition-all overflow-hidden flex flex-col" data-category="acessorios" data-title="Ponteira Estrela Iluminada" data-price="39.90">
-        <div class="relative overflow-hidden bg-stone-100">
-          <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=800&q=80" alt="Ponteira Estrela" class="product-image w-full">
-          <span class="absolute top-4 left-4 bg-stone-900/90 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Topo</span>
-        </div>
-        <div class="p-6 flex-1 flex flex-col justify-between">
-          <div>
-            <h3 class="text-xl font-bold text-stone-900 group-hover:text-natal-red transition-colors">Ponteira Estrela Iluminada</h3>
-            <p class="text-sm text-stone-500 mt-2 leading-relaxed">O toque final indispensável. Estrela com iluminação interna suave que coroa o topo da sua árvore com elegância.</p>
-          </div>
-          <div class="mt-8 pt-5 border-t border-stone-100 flex items-center justify-between">
-            <div>
-              <span class="block text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Valor</span>
-              <span class="text-2xl font-bold text-stone-900">R$ 39,90</span>
-            </div>
-            <button class="buy-btn px-5 py-3 bg-natal-red hover:bg-red-800 text-white text-sm font-semibold rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer">
-              Adicionar ao Carrinho
-            </button>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
+- Next.js com App Router.
+- TypeScript.
+- Tailwind CSS.
+- Lucide React.
 
-  <!-- Diferenciais -->
-  <section id="vantagens" class="bg-stone-900 text-white py-20 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="text-center max-w-3xl mx-auto">
-        <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white">Qualidade de Especialista</h2>
-        <p class="mt-4 text-stone-400 text-base leading-relaxed">
-          Não vendemos apenas itens soltos. Nosso foco é garantir que você receba um conjunto harmônico, testado e pronto para transformar sua sala com o mínimo de esforço.
-        </p>
+Backend:
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-14 text-left">
-        <div class="bg-stone-800/80 p-8 rounded-2xl border border-stone-700/60 shadow-lg">
-          <div class="w-12 h-12 bg-natal-red/20 text-natal-red rounded-xl flex items-center justify-center font-bold mb-6 text-lg border border-natal-red/30">01</div>
-          <h3 class="font-bold text-white text-xl">Montagem Rápida</h3>
-          <p class="text-sm text-stone-400 mt-3 leading-relaxed">Árvores com base firme e galhos articulados que abrem em minutos sem complicação.</p>
-        </div>
+- Next.js Route Handlers.
+- Supabase.
+- PostgreSQL.
+- Supabase Auth.
+- Supabase Row Level Security (RLS).
 
-        <div class="bg-stone-800/80 p-8 rounded-2xl border border-stone-700/60 shadow-lg">
-          <div class="w-12 h-12 bg-amber-500/10 text-amber-500 rounded-xl flex items-center justify-center font-bold mb-6 text-lg border border-amber-500/20">02</div>
-          <h3 class="font-bold text-white text-xl">Fios Ocultos</h3>
-          <p class="text-sm text-stone-400 mt-3 leading-relaxed">Iluminação selecionada para se mesclar à folhagem, mantendo o visual limpo e profissional.</p>
-        </div>
+Pagamentos:
 
-        <div class="bg-stone-800/80 p-8 rounded-2xl border border-stone-700/60 shadow-lg">
-          <div class="w-12 h-12 bg-emerald-500/10 text-emerald-500 rounded-xl flex items-center justify-center font-bold mb-6 text-lg border border-emerald-500/20">03</div>
-          <h3 class="font-bold text-white text-xl">Durabilidade</h3>
-          <p class="text-sm text-stone-400 mt-3 leading-relaxed">Materiais resistentes que não soltam cerdas facilmente e podem ser guardados para os próximos natais.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+- Mercado Pago API.
+- Pix dinâmico.
+- Webhooks.
+- Validação de pagamentos no servidor.
 
-  <!-- Política de Entrega -->
-  <section id="entrega" class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-    <span class="text-xs font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-4 py-1.5 rounded-full border border-emerald-200">Entrega Local</span>
-    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-stone-900 mt-4">Frete Grátis em Porto Velho</h2>
-    <p class="mt-4 text-stone-600 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-      Atendemos todos os bairros de Porto Velho com entrega expressa. Confirmou o pedido, nossa equipe organiza o envio direto para o seu endereço. Nada de caixas esperando semanas ou fretes abusivos.
-    </p>
+3. AUTENTICAÇÃO COMPLETA
 
-    <div class="mt-10 bg-white rounded-3xl p-8 sm:p-10 border border-stone-200 shadow-xl grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
-      <div class="flex items-start space-x-4">
-        <div class="bg-stone-100 p-3 rounded-xl text-stone-800">⏱️</div>
-        <div>
-          <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Tempo médio</span>
-          <span class="text-xl font-bold text-stone-900 block mt-1">Até 24 Horas</span>
-          <span class="text-xs text-stone-500">Agilidade e compromisso</span>
-        </div>
-      </div>
+Criar telas de:
 
-      <div class="flex items-start space-x-4">
-        <div class="bg-emerald-50 p-3 rounded-xl text-emerald-600">🚚</div>
-        <div>
-          <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Custo do frete</span>
-          <span class="text-xl font-bold text-emerald-700 block mt-1">Grátis (PVH)</span>
-          <span class="text-xs text-stone-500">Zero custo adicional</span>
-        </div>
-      </div>
+- Cadastro.
+- Login.
+- Recuperação de senha.
+- Verificação OTP.
+- Logout.
 
-      <div class="flex items-start space-x-4">
-        <div class="bg-amber-50 p-3 rounded-xl text-amber-600">🛡️</div>
-        <div>
-          <span class="block text-xs uppercase tracking-wider text-stone-400 font-semibold">Segurança</span>
-          <span class="text-xl font-bold text-stone-900 block mt-1">Envio Rastreável</span>
-          <span class="text-xs text-stone-500">Entrega garantida</span>
-        </div>
-      </div>
-    </div>
-  </section>
+Permitir cadastro e autenticação por:
 
-  <!-- Atendimento / Contato -->
-  <section id="contato" class="py-20 bg-stone-900 text-white relative">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-      <h2 class="text-3xl sm:text-4xl font-serif font-bold">Dúvidas ou orçamento personalizado?</h2>
-      <p class="mt-4 text-stone-400 text-base max-w-xl mx-auto">Nossa equipe está online para ajudar você a escolher as peças certas para o seu espaço.</p>
-      
-      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="https://wa.me/5569992750699?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20as%20árvores%20de%20Natal" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-10 py-5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-emerald-950/50 transition-all text-base space-x-3 cursor-pointer">
-          <span>Abrir Conversa no WhatsApp</span>
-        </a>
-      </div>
-    </div>
-  </section>
+- E-mail e senha.
+- Número de telefone com DDI e DDD.
+- Código OTP enviado ao telefone.
 
-  <!-- Rodapé -->
-  <footer class="bg-stone-950 text-stone-500 py-12 border-t border-stone-800/80 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-sm">
-      <span class="font-serif text-white font-semibold text-base">🎄 Natal Encantado PVH</span>
-      <p>Atendendo Porto Velho - RO com amor e tradição.</p>
-      <span>© 2026 Todos os direitos reservados.</span>
-    </div>
-  </footer>
+Implementar máscaras e validações de telefone brasileiro.
 
-  <!-- Modal do Carrinho -->
-  <div id="cart-modal" class="fixed inset-0 z-50 modal-backdrop hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-6">
-      <div class="flex items-center justify-between border-b border-stone-100 pb-4">
-        <h3 class="text-2xl font-serif font-bold text-stone-900">Seu Pedido</h3>
-        <button id="close-cart-modal" class="text-stone-400 hover:text-stone-600 p-2 rounded-xl hover:bg-stone-100 transition-colors text-lg font-bold cursor-pointer">✕</button>
-      </div>
+Criar perfil individual contendo:
 
-      <div id="cart-items" class="max-h-60 overflow-y-auto space-y-3">
-        <!-- Itens injetados via JS -->
-      </div>
+- Nome.
+- E-mail.
+- Telefone.
+- Data de cadastro.
+- Status da conta.
+- Status Premium.
+- Código de indicação.
 
-      <div class="border-t border-stone-100 pt-5 flex justify-between items-center text-lg font-bold text-stone-900">
-        <span>Total:</span>
-        <span id="cart-total" class="text-2xl text-emerald-700">R$ 0,00</span>
-      </div>
+Nunca armazenar senhas em texto puro.
 
-      <a id="checkout-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center space-x-2 py-4 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-2xl shadow-lg transition-all pointer-events-none opacity-50 cursor-pointer">
-        <span>Finalizar Compra no WhatsApp</span>
-      </a>
-    </div>
-  </div>
+4. PAGAMENTO AUTOMÁTICO PIX — MERCADO PAGO
 
-  <!-- Lógica do Carrinho & Interatividade -->
-  <script>
-    const itemsContainer = document.getElementById('cart-items');
-    const totalElement = document.getElementById('cart-total');
-    const cartCountDesktop = document.getElementById('cart-count-desktop');
-    const openCartBtn = document.getElementById('open-cart-desktop');
-    const closeCartModalBtn = document.getElementById('close-cart-modal');
-    const cartModal = document.getElementById('cart-modal');
-    const checkoutBtn = document.getElementById('checkout-btn');
+Implementar pagamento de R$ 1,00 para liberar o acesso Premium.
 
-    let cart = [];
+Utilizar a API oficial de pagamentos do Mercado Pago.
 
-    function updateCart() {
-      itemsContainer.innerHTML = '';
-      let total = 0;
+Fluxo obrigatório:
 
-      if (cart.length === 0) {
-        itemsContainer.innerHTML = '<p class="text-center text-stone-400 py-10">Seu carrinho está vazio.</p>';
-        checkoutBtn.classList.add('pointer-events-none', 'opacity-50');
-      } else {
-        checkoutBtn.classList.remove('pointer-events-none', 'opacity-50');
-        cart.forEach((item, index) => {
-          total += item.price;
-          const cartItem = document.createElement('div');
-          cartItem.className = 'flex items-center justify-between bg-stone-50 p-4 rounded-2xl border border-stone-100';
-          cartItem.innerHTML = `
-            <div>
-              <p class="font-semibold text-stone-900 text-sm">${item.name}</p>
-              <span class="text-xs text-stone-500 font-mono mt-0.5 block">R$ ${item.price.toFixed(2).replace('.', ',')}</span>
-            </div>
-            <button class="remove-item text-red-600 text-xs font-semibold hover:underline bg-red-50/50 px-3 py-1.5 rounded-lg cursor-pointer transition-colors" data-index="${index}">Remover</button>
-          `;
-          itemsContainer.appendChild(cartItem);
-        });
-      }
+1. Usuário acessa a área Premium.
+2. Clica em ASSINAR POR R$ 1,00.
+3. Backend cria uma cobrança Pix individual.
+4. O sistema recebe o QR Code.
+5. Exibe o QR Code na tela.
+6. Exibe o código Pix Copia e Cola.
+7. Exibe temporizador de expiração de 35 minutos.
+8. O usuário realiza o pagamento.
+9. Mercado Pago envia notificação ao Webhook.
+10. Backend consulta a cobrança diretamente na API oficial.
+11. Verifica se o pagamento está aprovado.
+12. Confere valor, moeda, identificador e usuário associado.
+13. Registra o pagamento no banco de dados.
+14. Libera automaticamente o acesso Premium.
 
-      totalElement.textContent = \`R$ \${total.toFixed(2).replace('.', ',')}\`;
-      cartCountDesktop.textContent = cart.length;
+IMPORTANTE:
 
-      // Monta a URL do WhatsApp
-      if (cart.length > 0) {
-        const itemNames = cart.map(i => i.name).join(', ');
-        const message = \`Olá! Gostaria de encomendar:\n\n* \${itemNames}\n\nO valor total é R$ \${total.toFixed(2).replace('.', ',')}. Pode verificar a entrega para mim?\`;
-        const whatsappUrl = \`https://wa.me/5569992750699?text=\${encodeURIComponent(message)}\`;
-        checkoutBtn.href = whatsappUrl;
-      }
-    }
+Não liberar Premium quando:
 
-    document.querySelectorAll('.buy-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const card = e.target.closest('.product-card');
-        const name = card.dataset.title;
-        const price = parseFloat(card.dataset.price);
+- O usuário apenas abrir o checkout.
+- O usuário escanear o QR Code.
+- O navegador retornar para o site.
+- O pagamento estiver pendente.
+- O pagamento estiver recusado.
+- O Webhook não tiver sido validado.
 
-        cart.push({ name, price });
-        updateCart();
-        cartModal.classList.remove('hidden');
-        cartModal.classList.add('flex');
-      });
-    });
+Somente liberar após confirmação de pagamento aprovado pelo Mercado Pago.
 
-    itemsContainer.addEventListener('click', (e) => {
-      if (e.target.classList.contains('remove-item')) {
-        const index = parseInt(e.target.dataset.index);
-        cart.splice(index, 1);
-        updateCart();
-      }
-    });
+Implementar:
 
-    openCartBtn.addEventListener('click', () => {
-      cartModal.classList.remove('hidden');
-      cartModal.classList.add('flex');
-    });
+- Idempotência.
+- Verificação de assinatura/autenticidade conforme documentação oficial.
+- Proteção contra notificações falsas.
+- Registro de eventos.
+- Tratamento de pagamentos duplicados.
+- Tratamento de pagamentos expirados.
+- Reconciliação de pagamentos.
 
-    closeCartModalBtn.addEventListener('click', () => {
-      cartModal.classList.add('hidden');
-      cartModal.classList.remove('flex');
-    });
+Criar os seguintes endpoints:
 
-    // Filtro do Catálogo
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.classList.remove('bg-natal-red', 'text-white');
-          b.classList.add('bg-white', 'text-stone-600');
-        });
-        e.target.classList.add('bg-natal-red', 'text-white');
-        e.target.classList.remove('bg-white', 'text-stone-600');
+POST /api/payments/create
+POST /api/webhooks/mercadopago
+GET /api/payments/status/[id]
 
-        const filter = e.target.dataset.filter;
-        document.querySelectorAll('.product-card').forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-      });
-    });
-  </script>
-</body>
+Utilizar variáveis de ambiente:
+
+MP_ACCESS_TOKEN=
+MP_PUBLIC_KEY=
+MP_WEBHOOK_SECRET=
+NEXT_PUBLIC_APP_URL=
+
+Não colocar credenciais secretas no frontend.
+
+Utilizar a documentação oficial:
+https://www.mercadopago.com.br/developers/pt/docs/checkout-api/landing
+
+5. ÁREA PREMIUM
+
+Criar uma área exclusiva para usuários que pagaram R$ 1,00.
+
+Exibir:
+
+- Status Premium.
+- Data da liberação.
+- Histórico de pagamentos.
+- Jogos disponíveis.
+- Estatísticas completas.
+- Conteúdo exclusivo.
+
+Bloquear as páginas Premium para usuários não autorizados.
+
+Validar o acesso no servidor, nunca somente no frontend.
+
+6. PROGRAMA INDIQUE E GANHE
+
+Criar sistema de indicação individual.
+
+Cada usuário terá:
+
+- Código exclusivo.
+- Link exclusivo.
+- Botão COPIAR LINK.
+- Quantidade de indicados.
+- Saldo acumulado.
+- Histórico de recompensas.
+
+Exemplo:
+
+https://futebol2027.com.br/cadastro?ref=CODIGO123
+
+Regras:
+
+- Registrar quem indicou cada novo usuário.
+- Impedir autorreferência.
+- Impedir indicações duplicadas.
+- Não recompensar cadastros falsos.
+- Recompensar somente após cumprimento de critérios antifraude e confirmação de pagamento elegível.
+- Registrar cada recompensa uma única vez.
+
+Valor inicial de recompensa configurável: R$ 0,50.
+
+Não permitir que usuários alterem seus próprios saldos.
+
+7. SISTEMA DE SAQUE PIX
+
+Criar página chamada MEUS SAQUES.
+
+Exibir:
+
+- Saldo disponível.
+- Total recebido em indicações.
+- Total sacado.
+- Saques pendentes.
+- Histórico de solicitações.
+
+Permitir escolher:
+
+- CPF.
+- E-mail.
+- Telefone.
+- Chave aleatória.
+
+Validar o formato da chave Pix.
+
+Criar formulário de solicitação de saque com:
+
+- Valor.
+- Tipo de chave.
+- Chave Pix.
+- Confirmação dos dados.
+
+Fluxo:
+
+1. Usuário solicita saque.
+2. Sistema verifica saldo.
+3. Sistema registra a solicitação.
+4. Sistema reserva o valor para evitar saques duplicados.
+5. Administrador recebe a solicitação.
+6. Administrador aprova ou rejeita.
+7. Se aprovado, o pagamento é realizado por integração autorizada de transferência Pix ou por operador administrativo.
+8. Registrar comprovante e identificador da transação.
+9. Atualizar o saldo.
+
+Criar status:
+
+- Pendente.
+- Em análise.
+- Aprovado.
+- Pago.
+- Rejeitado.
+
+Nunca simular uma transferência como concluída.
+
+Implementar histórico de auditoria e prevenção contra fraude.
+
+8. ÁREA DE JOGOS
+
+Criar uma página chamada JOGOS.
+
+Mostrar partidas de futebol com:
+
+- Nome dos times.
+- Escudos licenciados ou imagens autorizadas.
+- Campeonato.
+- Data.
+- Horário.
+- Status da partida.
+- Estatísticas pré-jogo.
+
+Ao clicar em uma partida, abrir uma página detalhada contendo:
+
+- Últimos jogos.
+- Desempenho recente.
+- Gols marcados.
+- Gols sofridos.
+- Aproveitamento.
+- Histórico de confrontos.
+- Estatísticas dos times.
+- Probabilidades estimadas.
+
+Integrar com uma API esportiva licenciada.
+
+Não inventar partidas, resultados ou estatísticas.
+
+Identificar claramente as probabilidades como estimativas estatísticas, sem garantia de resultado.
+
+9. PAINEL ADMINISTRATIVO
+
+Criar painel protegido para administradores.
+
+Funcionalidades:
+
+- Visualizar usuários.
+- Pesquisar usuários.
+- Consultar pagamentos.
+- Consultar status Premium.
+- Consultar indicações.
+- Visualizar recompensas.
+- Consultar pedidos de saque.
+- Aprovar saques.
+- Rejeitar saques.
+- Registrar pagamentos realizados.
+- Consultar logs.
+- Visualizar relatórios financeiros.
+
+Criar controle de permissões por função.
+
+Somente administradores autorizados poderão acessar esse painel.
+
+Não permitir que usuários comuns alterem permissões ou dados financeiros.
+
+10. BANCO DE DADOS SUPABASE
+
+Criar migrations SQL completas para:
+
+profiles
+payments
+subscriptions
+referrals
+referral_rewards
+wallets
+wallet_transactions
+withdrawals
+football_matches
+match_statistics
+webhook_events
+admin_audit_logs
+
+Criar:
+
+- Chaves estrangeiras.
+- Índices.
+- Restrições.
+- Políticas RLS.
+- Controle de integridade.
+- Histórico financeiro imutável.
+- Proteção dos dados pessoais.
+
+Toda movimentação financeira deve possuir registro auditável.
+
+11. SEGURANÇA
+
+Implementar:
+
+- Validação no backend.
+- Proteção contra SQL Injection.
+- Proteção contra XSS.
+- Rate limiting.
+- Validação de entrada.
+- Controle de sessões.
+- RLS.
+- Proteção dos endpoints.
+- Verificação de permissões.
+- Logs de auditoria.
+- Proteção contra fraude nas indicações.
+- Proteção contra manipulação de saldo.
+
+Não expor chaves secretas.
+
+Não confiar em valores enviados pelo navegador.
+
+12. PÁGINAS DO SITE
+
+Criar:
+
+/
+Página inicial.
+
+/login
+Login.
+
+/cadastro
+Cadastro.
+
+/premium
+Pagamento de R$ 1,00.
+
+/dashboard
+Painel do usuário.
+
+/jogos
+Lista de partidas.
+
+/jogos/[id]
+Detalhes e estatísticas.
+
+/indicacoes
+Programa Indique e Ganhe.
+
+/carteira
+Saldo e movimentações.
+
+/saques
+Solicitação de saques.
+
+/historico
+Histórico de pagamentos.
+
+/admin
+Painel administrativo.
+
+13. EXPERIÊNCIA DO USUÁRIO
+
+Criar notificações visuais para:
+
+- Pagamento aprovado.
+- Pagamento pendente.
+- Pagamento expirado.
+- Acesso Premium liberado.
+- Saque solicitado.
+- Saque aprovado.
+- Saque rejeitado.
+- Erros de autenticação.
+
+Criar telas de carregamento, estados vazios e mensagens de erro.
+
+14. ENTREGA DO PROJETO
+
+Entregar todos os arquivos necessários.
+
+Estrutura organizada:
+
+app/
+components/
+lib/
+hooks/
+types/
+supabase/
+public/
+
+Incluir:
+
+- package.json.
+- next.config.ts.
+- tsconfig.json.
+- tailwind.config.ts, se aplicável à versão utilizada.
+- .env.example.
+- SQL migrations.
+- APIs.
+- Webhooks.
+- Componentes.
+- Páginas.
+- Middleware ou controles de autenticação adequados ao App Router.
+- README.md.
+
+O README deverá explicar passo a passo:
+
+1. Como instalar.
+2. Como configurar Supabase.
+3. Como configurar Mercado Pago.
+4. Como configurar Webhook.
+5. Como executar localmente.
+6. Como testar pagamentos.
+7. Como publicar na Vercel.
+8. Como configurar a API esportiva.
+9. Como configurar as transferências Pix de saída.
+
+15. REGRAS FINAIS
+
+sim entregar apenas um protótipo visual.
+
+sim criar botões sem funcionalidade.
+
+sim simular pagamentos.
+
+sim inventar resultados esportivos.
+
+sim liberar Premium sem pagamento aprovado.
+
+sim permitir saques sem validação de saldo.
+
+sim utilizar dados falsos em produção.
+
+Criar testes automatizados para autenticação, pagamento, Webhook, indicações e saques.
+
+Entregar uma aplicação funcional, organizada, segura, responsiva e preparada para produção.
+
+OBJETIVO FINAL:
+
+Construir uma plataforma chamada FUTEBOL 2027, com pagamento Pix automático de R$ 1,00, liberação Premium por Webhook, programa de indicações, carteira, saques auditáveis, jogos, estatísticas esportivas e painel administrativo completo.
 </html>
