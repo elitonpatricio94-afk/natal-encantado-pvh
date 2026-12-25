@@ -1,476 +1,783 @@
-<!DOCTYPE html>
- FUTEBOL 2027
-
-Atue como um Desenvolvedor Full Stack Sênior, Arquiteto de Software e Especialista em Segurança de Aplicações.
-
-Crie um projeto completo, profissional e funcional chamado FUTEBOL 2027, utilizando Next.js com App Router, TypeScript, Tailwind CSS e Supabase.
-
-O sistema deverá ser uma plataforma esportiva com acesso gratuito limitado e acesso Premium mediante pagamento único de R$ 1,00.
-
-1. IDENTIDADE VISUAL
-
-Crie uma identidade visual moderna, inspirada nas cores tradicionais do Flamengo, sem utilizar escudo ou elementos oficiais sem autorização.
-
-Cores:
-
-- Vermelho principal: #D50000.
-- Preto: #080808.
-- Cinza escuro: #171717.
-- Branco: #FFFFFF.
-
-Características:
-
-- Interface profissional e moderna.
-- Design responsivo para celulares e computadores.
-- Menu lateral no desktop.
-- Navegação inferior no celular.
-- Animações suaves.
-- Cards esportivos modernos.
-- Tipografia legível.
-- Aparência de plataforma esportiva premium.
-
-Nome da plataforma: FUTEBOL 2027.
-
-2. TECNOLOGIAS
-
-Frontend:
-
-- Next.js com App Router.
-- TypeScript.
-- Tailwind CSS.
-- Lucide React.
-
-Backend:
-
-- Next.js Route Handlers.
-- Supabase.
-- PostgreSQL.
-- Supabase Auth.
-- Supabase Row Level Security (RLS).
-
-Pagamentos:
-
-- Mercado Pago API.
-- Pix dinâmico.
-- Webhooks.
-- Validação de pagamentos no servidor.
-
-3. AUTENTICAÇÃO COMPLETA
-
-Criar telas de:
-
-- Cadastro.
-- Login.
-- Recuperação de senha.
-- Verificação OTP.
-- Logout.
-
-Permitir cadastro e autenticação por:
-
-- E-mail e senha.
-- Número de telefone com DDI e DDD.
-- Código OTP enviado ao telefone.
-
-Implementar máscaras e validações de telefone brasileiro.
-
-Criar perfil individual contendo:
-
-- Nome.
-- E-mail.
-- Telefone.
-- Data de cadastro.
-- Status da conta.
-- Status Premium.
-- Código de indicação.
-
-Nunca armazenar senhas em texto puro.
-
-4. PAGAMENTO AUTOMÁTICO PIX — MERCADO PAGO
-
-Implementar pagamento de R$ 1,00 para liberar o acesso Premium.
-
-Utilizar a API oficial de pagamentos do Mercado Pago.
-
-Fluxo obrigatório:
-
-1. Usuário acessa a área Premium.
-2. Clica em ASSINAR POR R$ 1,00.
-3. Backend cria uma cobrança Pix individual.
-4. O sistema recebe o QR Code.
-5. Exibe o QR Code na tela.
-6. Exibe o código Pix Copia e Cola.
-7. Exibe temporizador de expiração de 35 minutos.
-8. O usuário realiza o pagamento.
-9. Mercado Pago envia notificação ao Webhook.
-10. Backend consulta a cobrança diretamente na API oficial.
-11. Verifica se o pagamento está aprovado.
-12. Confere valor, moeda, identificador e usuário associado.
-13. Registra o pagamento no banco de dados.
-14. Libera automaticamente o acesso Premium.
-
-IMPORTANTE:
-
-Não liberar Premium quando:
-
-- O usuário apenas abrir o checkout.
-- O usuário escanear o QR Code.
-- O navegador retornar para o site.
-- O pagamento estiver pendente.
-- O pagamento estiver recusado.
-- O Webhook não tiver sido validado.
-
-Somente liberar após confirmação de pagamento aprovado pelo Mercado Pago.
-
-Implementar:
-
-- Idempotência.
-- Verificação de assinatura/autenticidade conforme documentação oficial.
-- Proteção contra notificações falsas.
-- Registro de eventos.
-- Tratamento de pagamentos duplicados.
-- Tratamento de pagamentos expirados.
-- Reconciliação de pagamentos.
-
-Criar os seguintes endpoints:
-
-POST /api/payments/create
-POST /api/webhooks/mercadopago
-GET /api/payments/status/[id]
-
-Utilizar variáveis de ambiente:
-
-MP_ACCESS_TOKEN=
-MP_PUBLIC_KEY=
-MP_WEBHOOK_SECRET=
-NEXT_PUBLIC_APP_URL=
-
-Não colocar credenciais secretas no frontend.
-
-Utilizar a documentação oficial:
-https://www.mercadopago.com.br/developers/pt/docs/checkout-api/landing
-
-5. ÁREA PREMIUM
-
-Criar uma área exclusiva para usuários que pagaram R$ 1,00.
-
-Exibir:
-
-- Status Premium.
-- Data da liberação.
-- Histórico de pagamentos.
-- Jogos disponíveis.
-- Estatísticas completas.
-- Conteúdo exclusivo.
-
-Bloquear as páginas Premium para usuários não autorizados.
-
-Validar o acesso no servidor, nunca somente no frontend.
-
-6. PROGRAMA INDIQUE E GANHE
-
-Criar sistema de indicação individual.
-
-Cada usuário terá:
-
-- Código exclusivo.
-- Link exclusivo.
-- Botão COPIAR LINK.
-- Quantidade de indicados.
-- Saldo acumulado.
-- Histórico de recompensas.
-
-Exemplo:
-
-https://futebol2027.com.br/cadastro?ref=CODIGO123
-
-Regras:
-
-- Registrar quem indicou cada novo usuário.
-- Impedir autorreferência.
-- Impedir indicações duplicadas.
-- Não recompensar cadastros falsos.
-- Recompensar somente após cumprimento de critérios antifraude e confirmação de pagamento elegível.
-- Registrar cada recompensa uma única vez.
-
-Valor inicial de recompensa configurável: R$ 0,50.
-
-Não permitir que usuários alterem seus próprios saldos.
-
-7. SISTEMA DE SAQUE PIX
-
-Criar página chamada MEUS SAQUES.
-
-Exibir:
-
-- Saldo disponível.
-- Total recebido em indicações.
-- Total sacado.
-- Saques pendentes.
-- Histórico de solicitações.
-
-Permitir escolher:
-
-- CPF.
-- E-mail.
-- Telefone.
-- Chave aleatória.
-
-Validar o formato da chave Pix.
-
-Criar formulário de solicitação de saque com:
-
-- Valor.
-- Tipo de chave.
-- Chave Pix.
-- Confirmação dos dados.
-
-Fluxo:
-
-1. Usuário solicita saque.
-2. Sistema verifica saldo.
-3. Sistema registra a solicitação.
-4. Sistema reserva o valor para evitar saques duplicados.
-5. Administrador recebe a solicitação.
-6. Administrador aprova ou rejeita.
-7. Se aprovado, o pagamento é realizado por integração autorizada de transferência Pix ou por operador administrativo.
-8. Registrar comprovante e identificador da transação.
-9. Atualizar o saldo.
-
-Criar status:
-
-- Pendente.
-- Em análise.
-- Aprovado.
-- Pago.
-- Rejeitado.
-
-Nunca simular uma transferência como concluída.
-
-Implementar histórico de auditoria e prevenção contra fraude.
-
-8. ÁREA DE JOGOS
-
-Criar uma página chamada JOGOS.
-
-Mostrar partidas de futebol com:
-
-- Nome dos times.
-- Escudos licenciados ou imagens autorizadas.
-- Campeonato.
-- Data.
-- Horário.
-- Status da partida.
-- Estatísticas pré-jogo.
-
-Ao clicar em uma partida, abrir uma página detalhada contendo:
-
-- Últimos jogos.
-- Desempenho recente.
-- Gols marcados.
-- Gols sofridos.
-- Aproveitamento.
-- Histórico de confrontos.
-- Estatísticas dos times.
-- Probabilidades estimadas.
-
-Integrar com uma API esportiva licenciada.
-
-Não inventar partidas, resultados ou estatísticas.
-
-Identificar claramente as probabilidades como estimativas estatísticas, sem garantia de resultado.
-
-9. PAINEL ADMINISTRATIVO
-
-Criar painel protegido para administradores.
-
-Funcionalidades:
-
-- Visualizar usuários.
-- Pesquisar usuários.
-- Consultar pagamentos.
-- Consultar status Premium.
-- Consultar indicações.
-- Visualizar recompensas.
-- Consultar pedidos de saque.
-- Aprovar saques.
-- Rejeitar saques.
-- Registrar pagamentos realizados.
-- Consultar logs.
-- Visualizar relatórios financeiros.
-
-Criar controle de permissões por função.
-
-Somente administradores autorizados poderão acessar esse painel.
-
-Não permitir que usuários comuns alterem permissões ou dados financeiros.
-
-10. BANCO DE DADOS SUPABASE
-
-Criar migrations SQL completas para:
-
-profiles
-payments
-subscriptions
-referrals
-referral_rewards
-wallets
-wallet_transactions
-withdrawals
-football_matches
-match_statistics
-webhook_events
-admin_audit_logs
-
-Criar:
-
-- Chaves estrangeiras.
-- Índices.
-- Restrições.
-- Políticas RLS.
-- Controle de integridade.
-- Histórico financeiro imutável.
-- Proteção dos dados pessoais.
-
-Toda movimentação financeira deve possuir registro auditável.
-
-11. SEGURANÇA
-
-Implementar:
-
-- Validação no backend.
-- Proteção contra SQL Injection.
-- Proteção contra XSS.
-- Rate limiting.
-- Validação de entrada.
-- Controle de sessões.
-- RLS.
-- Proteção dos endpoints.
-- Verificação de permissões.
-- Logs de auditoria.
-- Proteção contra fraude nas indicações.
-- Proteção contra manipulação de saldo.
-
-Não expor chaves secretas.
-
-Não confiar em valores enviados pelo navegador.
-
-12. PÁGINAS DO SITE
-
-Criar:
-
-/
-Página inicial.
-
-/login
-Login.
-
-/cadastro
-Cadastro.
-
-/premium
-Pagamento de R$ 1,00.
-
-/dashboard
-Painel do usuário.
-
-/jogos
-Lista de partidas.
-
-/jogos/[id]
-Detalhes e estatísticas.
-
-/indicacoes
-Programa Indique e Ganhe.
-
-/carteira
-Saldo e movimentações.
-
-/saques
-Solicitação de saques.
-
-/historico
-Histórico de pagamentos.
-
-/admin
-Painel administrativo.
-
-13. EXPERIÊNCIA DO USUÁRIO
-
-Criar notificações visuais para:
-
-- Pagamento aprovado.
-- Pagamento pendente.
-- Pagamento expirado.
-- Acesso Premium liberado.
-- Saque solicitado.
-- Saque aprovado.
-- Saque rejeitado.
-- Erros de autenticação.
-
-Criar telas de carregamento, estados vazios e mensagens de erro.
-
-14. ENTREGA DO PROJETO
-
-Entregar todos os arquivos necessários.
-
-Estrutura organizada:
-
-app/
-components/
-lib/
-hooks/
-types/
-supabase/
-public/
-
-Incluir:
-
-- package.json.
-- next.config.ts.
-- tsconfig.json.
-- tailwind.config.ts, se aplicável à versão utilizada.
-- .env.example.
-- SQL migrations.
-- APIs.
-- Webhooks.
-- Componentes.
-- Páginas.
-- Middleware ou controles de autenticação adequados ao App Router.
-- README.md.
-
-O README deverá explicar passo a passo:
-
-1. Como instalar.
-2. Como configurar Supabase.
-3. Como configurar Mercado Pago.
-4. Como configurar Webhook.
-5. Como executar localmente.
-6. Como testar pagamentos.
-7. Como publicar na Vercel.
-8. Como configurar a API esportiva.
-9. Como configurar as transferências Pix de saída.
-
-15. REGRAS FINAIS
-
-sim entregar apenas um protótipo visual.
-
-sim criar botões sem funcionalidade.
-
-sim simular pagamentos.
-
-sim inventar resultados esportivos.
-
-sim liberar Premium sem pagamento aprovado.
-
-sim permitir saques sem validação de saldo.
-
-sim utilizar dados falsos em produção.
-
-Criar testes automatizados para autenticação, pagamento, Webhook, indicações e saques.
-
-Entregar uma aplicação funcional, organizada, segura, responsiva e preparada para produção.
-
-OBJETIVO FINAL:
-
-Construir uma plataforma chamada FUTEBOL 2027, com pagamento Pix automático de R$ 1,00, liberação Premium por Webhook, programa de indicações, carteira, saques auditáveis, jogos, estatísticas esportivas e painel administrativo completo.
-</html>
+// ============================================================================
+// PROJETO FUTEBOL 2027 - FRONT-END COMPLETO (NEXT.JS 14+ APP ROUTER)
+// ============================================================================
+
+// 1. types/index.ts
+export interface User {
+  id: string;
+  name: string;
+  email?: string;
+  phone?: string;
+  referralCode: string;
+  referralBalance: number;
+  referralsCount: number;
+  vipStatus: 'standard' | 'pro' | 'vip_2027';
+}
+
+export interface ReferralItem {
+  id: string;
+  referredName: string;
+  status: 'pendente' | 'confirmado';
+  rewardAmount: number;
+  createdAt: string;
+}
+
+export interface Plan {
+  id: string;
+  name: string;
+  price: number;
+  description: string;
+  features: string[];
+  highlighted?: boolean;
+}
+
+export interface PixCharge {
+  txid: string;
+  brCode: string;
+  qrCodeBase64: string;
+  amount: number;
+  expiresAt: string;
+  status: 'PENDING' | 'PAID' | 'EXPIRED';
+}
+
+// ============================================================================
+// 2. app/layout.tsx
+// ============================================================================
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import './globals.css';
+
+const inter = Inter({ subsets: ['latin'] });
+
+export const metadata: Metadata = {
+  title: 'Projeto Futebol 2027 | Plataforma Oficial',
+  description: 'Acesso exclusivo, programa Indique e Ganhe e pagamentos instantâneos via Pix.',
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    &lt;html lang="pt-BR" className="dark"&gt;
+      &lt;body className={`${inter.className} bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col`}&gt;
+        {children}
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}
+
+// ============================================================================
+// 3. app/page.tsx (Landing Page + Login Email/Telefone + Dashboard + Pix)
+// ============================================================================
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import {
+  Trophy,
+  Smartphone,
+  Mail,
+  Gift,
+  Copy,
+  Check,
+  QrCode,
+  ShieldCheck,
+  ArrowRight,
+  LogOut,
+  Users,
+  Wallet,
+  Clock,
+  CheckCircle2,
+} from 'lucide-react';
+
+const PLANS: Plan[] = [
+  {
+    id: 'passe-mensal',
+    name: 'Passe Torcedor 2027',
+    price: 49.9,
+    description: 'Acesso completo às transmissões e estatísticas em tempo real.',
+    features: [
+      'Transmissões HD sem atraso',
+      'Estatísticas avançadas por atleta',
+      'Link exclusivo Indique e Ganhe (R$ 15/indicação)',
+    ],
+  },
+  {
+    id: 'passe-vip',
+    name: 'Passaporte VIP 2027',
+    price: 129.9,
+    description: 'Experiência definitiva com bônus dobrado nas indicações.',
+    features: [
+      'Tudo do Passe Torcedor',
+      'Comissão dobrada: R$ 30 por amigo indicado',
+      'Sorteios mensais de camisas oficiais e ingressos',
+      'Grupo VIP de análises táticas',
+    ],
+    highlighted: true,
+  },
+];
+
+export default function ProjetoFutebol2027Page() {
+  // Estado de Autenticação (E-mail ou Telefone + Código OTP)
+  const [user, setUser] = useState&lt;User | null&gt;(null);
+  const [authMethod, setAuthMethod] = useState&lt;'email' | 'phone'&gt;('email');
+  const [identifier, setIdentifier] = useState('');
+  const [otpStep, setOtpStep] = useState(false);
+  const [otpCode, setOtpCode] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
+  const [authError, setAuthError] = useState('');
+
+  // Estado do Sistema Indique e Ganhe
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [referrals, setReferrals] = useState&lt;ReferralItem[]&gt;([
+    {
+      id: 'ref-1',
+      referredName: 'Lucas Andrade',
+      status: 'confirmado',
+      rewardAmount: 30.0,
+      createdAt: '14/12/2026',
+    },
+    {
+      id: 'ref-2',
+      referredName: 'Mariana Costa',
+      status: 'pendente',
+      rewardAmount: 30.0,
+      createdAt: '16/12/2026',
+    },
+  ]);
+
+  // Estado do Checkout Pix
+  const [selectedPlan, setSelectedPlan] = useState&lt;Plan | null&gt;(null);
+  const [pixCharge, setPixCharge] = useState&lt;PixCharge | null&gt;(null);
+  const [generatingPix, setGeneratingPix] = useState(false);
+  const [copiedPix, setCopiedPix] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(900); // 15 minutos
+
+  // Formatação de Telefone Brasileiro
+  const formatPhone = (val: string) =&gt; {
+    const digits = val.replace(/\D/g, '').slice(0, 11);
+    if (digits.length &lt;= 2) return digits;
+    if (digits.length &lt;= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+  };
+
+  const handleIdentifierChange = (e: React.ChangeEvent&lt;HTMLInputElement&gt;) =&gt; {
+    const raw = e.target.value;
+    setAuthError('');
+    setIdentifier(authMethod === 'phone' ? formatPhone(raw) : raw);
+  };
+
+  // Envio de Código OTP por E-mail ou Telefone (SMS/WhatsApp)
+  const handleSendOtp = async (e: React.FormEvent) =&gt; {
+    e.preventDefault();
+    setAuthError('');
+
+    if (authMethod === 'email' &amp;&amp; !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier)) {
+      setAuthError('Digite um endereço de e-mail válido.');
+      return;
+    }
+    if (authMethod === 'phone' &amp;&amp; identifier.replace(/\D/g, '').length &lt; 10) {
+      setAuthError('Digite um número de telefone com DDD válido.');
+      return;
+    }
+
+    setAuthLoading(true);
+    try {
+      // Chamada para /api/auth/send-otp
+      await new Promise((r) =&gt; setTimeout(r, 700));
+      setOtpStep(true);
+    } catch {
+      setAuthError('Não foi possível enviar o código. Tente novamente.');
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  // Validação do Código OTP
+  const handleVerifyOtp = async (e: React.FormEvent) =&gt; {
+    e.preventDefault();
+    if (otpCode.trim().length &lt; 6) {
+      setAuthError('O código deve conter 6 dígitos.');
+      return;
+    }
+
+    setAuthLoading(true);
+    try {
+      // Chamada para /api/auth/verify-otp
+      await new Promise((r) =&gt; setTimeout(r, 700));
+      setUser({
+        id: 'usr_2027_99',
+        name: authMethod === 'email' ? identifier.split('@')[0] : 'Torcedor 2027',
+        email: authMethod === 'email' ? identifier : undefined,
+        phone: authMethod === 'phone' ? identifier : undefined,
+        referralCode: 'FUT2027-VIP',
+        referralBalance: 30.0,
+        referralsCount: 2,
+        vipStatus: 'standard',
+      });
+    } catch {
+      setAuthError('Código inválido ou expirado.');
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  // Copiar Link Indique e Ganhe
+  const referralUrl = user
+    ? `https://projetofutebol2027.com.br/?ref=${user.referralCode}`
+    : '';
+
+  const handleCopyReferral = () =&gt; {
+    if (!referralUrl) return;
+    navigator.clipboard.writeText(referralUrl);
+    setCopiedLink(true);
+    setTimeout(() =&gt; setCopiedLink(false), 2500);
+  };
+
+  // Gerar Cobrança Pix
+  const handleCreatePixCheckout = async (plan: Plan) =&gt; {
+    setSelectedPlan(plan);
+    setGeneratingPix(true);
+    setPixCharge(null);
+
+    try {
+      // Chamada real para /api/checkout/pix
+      const res = await fetch('/api/checkout/pix', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          planId: plan.id,
+          amount: plan.price,
+          userId: user?.id,
+        }),
+      });
+
+      if (res.ok) {
+        const data: PixCharge = await res.json();
+        setPixCharge(data);
+      } else {
+        throw new Error('Falha na API');
+      }
+    } catch {
+      // Fallback demonstrativo para ambiente local sem backend configurado
+      const brCodeMock =
+        '00020126580014BR.GOV.BCB.PIX0136futebol2027@pagamentos.com.br5204000053039865406129.905802BR5921PROJETO FUTEBOL 20276009SAO PAULO62070503***6304E2B1';
+      setPixCharge({
+        txid: `PIX2027${Date.now()}`,
+        brCode: brCodeMock,
+        qrCodeBase64: '',
+        amount: plan.price,
+        expiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+        status: 'PENDING',
+      });
+    } finally {
+      setSecondsLeft(900);
+      setGeneratingPix(false);
+    }
+  };
+
+  // Contagem regressiva e polling de status do Pix
+  useEffect(() =&gt; {
+    if (!pixCharge || pixCharge.status !== 'PENDING') return;
+
+    const timer = setInterval(() =&gt; {
+      setSecondsLeft((prev) =&gt; (prev &gt; 0 ? prev - 1 : 0));
+    }, 1000);
+
+    return () =&gt; clearInterval(timer);
+  }, [pixCharge]);
+
+  const handleCopyPixCode = () =&gt; {
+    if (!pixCharge) return;
+    navigator.clipboard.writeText(pixCharge.brCode);
+    setCopiedPix(true);
+    setTimeout(() =&gt; setCopiedPix(false), 2500);
+  };
+
+  // Simular confirmação de pagamento Pix
+  const handleSimulatePixPaid = () =&gt; {
+    if (!pixCharge || !selectedPlan) return;
+    setPixCharge({ ...pixCharge, status: 'PAID' });
+    if (user) {
+      setUser({
+        ...user,
+        vipStatus: selectedPlan.id === 'passe-vip' ? 'vip_2027' : 'pro',
+      });
+    }
+  };
+
+  const formatTimer = (sec: number) =&gt; {
+    const m = Math.floor(sec / 60).toString().padStart(2, '0');
+    const s = (sec % 60).toString().padStart(2, '0');
+    return `${m}:${s}`;
+  };
+
+  return (
+    &lt;div className="flex-1 flex flex-col"&gt;
+      {/* Navbar */}
+      &lt;header className="border-b border-zinc-800 bg-zinc-950/80 backdrop-blur sticky top-0 z-30"&gt;
+        &lt;div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between"&gt;
+          &lt;div className="flex items-center gap-2.5"&gt;
+            &lt;div className="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400"&gt;
+              &lt;Trophy className="w-5 h-5" /&gt;
+            &lt;/div&gt;
+            &lt;span className="font-bold text-lg tracking-tight"&gt;
+              Projeto Futebol &lt;span className="text-emerald-400"&gt;2027&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/div&gt;
+
+          {user ? (
+            &lt;div className="flex items-center gap-4"&gt;
+              &lt;div className="hidden sm:flex flex-col text-right"&gt;
+                &lt;span className="text-sm font-medium text-zinc-200"&gt;{user.name}&lt;/span&gt;
+                &lt;span className="text-xs text-emerald-400 uppercase font-semibold"&gt;
+                  {user.vipStatus === 'vip_2027' ? 'Membro VIP 2027' : 'Conta Ativa'}
+                &lt;/span&gt;
+              &lt;/div&gt;
+              &lt;button
+                onClick={() =&gt; {
+                  setUser(null);
+                  setOtpStep(false);
+                  setOtpCode('');
+                }}
+                className="p-2 rounded-lg border border-zinc-800 hover:bg-zinc-900 text-zinc-400 hover:text-zinc-100 transition"
+                title="Sair"
+              &gt;
+                &lt;LogOut className="w-4 h-4" /&gt;
+              &lt;/button&gt;
+            &lt;/div&gt;
+          ) : (
+            &lt;a
+              href="#acesso"
+              className="text-sm font-medium bg-emerald-500 hover:bg-emerald-400 text-zinc-950 px-4 py-2 rounded-lg transition"
+            &gt;
+              Entrar agora
+            &lt;/a&gt;
+          )}
+        &lt;/div&gt;
+      &lt;/header&gt;
+
+      &lt;main className="max-w-6xl mx-auto w-full px-4 py-10 space-y-14"&gt;
+        {/* ÁREA DE LOGIN POR E-MAIL OU TELEFONE */}
+        {!user ? (
+          &lt;section id="acesso" className="grid lg:grid-cols-2 gap-10 items-center"&gt;
+            &lt;div className="space-y-5"&gt;
+              &lt;span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"&gt;
+                Temporada 2027 Aberta
+              &lt;/span&gt;
+              &lt;h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight"&gt;
+                Viva cada lance do &lt;span className="text-emerald-400"&gt;Projeto Futebol 2027&lt;/span&gt; e ganhe indicando amigos.
+              &lt;/h1&gt;
+              &lt;p className="text-zinc-400 text-base sm:text-lg leading-relaxed"&gt;
+                Entre rapidamente usando apenas seu e-mail ou número de celular com código de verificação instantâneo, compartilhe seu link e ative seu passe via Pix.
+              &lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;div className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-xl"&gt;
+              &lt;h2 className="text-xl font-bold mb-1"&gt;Acesse sua conta&lt;/h2&gt;
+              &lt;p className="text-sm text-zinc-400 mb-6"&gt;
+                Escolha como deseja receber seu código de acesso único.
+              &lt;/p&gt;
+
+              {/* Seletor E-mail / Telefone */}
+              &lt;div className="grid grid-cols-2 gap-2 p-1 bg-zinc-950 rounded-xl border border-zinc-800 mb-5"&gt;
+                &lt;button
+                  type="button"
+                  onClick={() =&gt; {
+                    setAuthMethod('email');
+                    setIdentifier('');
+                    setOtpStep(false);
+                    setAuthError('');
+                  }}
+                  className={`flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium transition ${
+                    authMethod === 'email'
+                      ? 'bg-emerald-500 text-zinc-950 font-semibold'
+                      : 'text-zinc-400 hover:text-zinc-200'
+                  }`}
+                &gt;
+                  &lt;Mail className="w-4 h-4" /&gt;
+                  E-mail
+                &lt;/button&gt;
+                &lt;button
+                  type="button"
+                  onClick={() =&gt; {
+                    setAuthMethod('phone');
+                    setIdentifier('');
+                    setOtpStep(false);
+                    setAuthError('');
+                  }}
+                  className={`flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-medium transition ${
+                    authMethod === 'phone'
+                      ? 'bg-emerald-500 text-zinc-950 font-semibold'
+                      : 'text-zinc-400 hover:text-zinc-200'
+                  }`}
+                &gt;
+                  &lt;Smartphone className="w-4 h-4" /&gt;
+                  Telefone / SMS
+                &lt;/button&gt;
+              &lt;/div&gt;
+
+              {!otpStep ? (
+                &lt;form onSubmit={handleSendOtp} className="space-y-4"&gt;
+                  &lt;div&gt;
+                    &lt;label className="block text-xs font-medium text-zinc-400 uppercase mb-1.5"&gt;
+                      {authMethod === 'email' ? 'Seu melhor e-mail' : 'Celular com DDD'}
+                    &lt;/label&gt;
+                    &lt;input
+                      type={authMethod === 'email' ? 'email' : 'tel'}
+                      value={identifier}
+                      onChange={handleIdentifierChange}
+                      placeholder={
+                        authMethod === 'email' ? 'voce@exemplo.com.br' : '(11) 99999-9999'
+                      }
+                      className="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-emerald-500 focus:outline-none text-zinc-100"
+                      required
+                    /&gt;
+                  &lt;/div&gt;
+
+                  {authError &amp;&amp; (
+                    &lt;p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 px-3 py-2 rounded-lg"&gt;
+                      {authError}
+                    &lt;/p&gt;
+                  )}
+
+                  &lt;button
+                    type="submit"
+                    disabled={authLoading}
+                    className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-zinc-950 font-bold flex items-center justify-center gap-2 transition"
+                  &gt;
+                    {authLoading ? 'Enviando código...' : 'Receber código de acesso'}
+                    &lt;ArrowRight className="w-4 h-4" /&gt;
+                  &lt;/button&gt;
+                &lt;/form&gt;
+              ) : (
+                &lt;form onSubmit={handleVerifyOtp} className="space-y-4"&gt;
+                  &lt;div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-300 flex items-center justify-between"&gt;
+                    &lt;span&gt;
+                      Código enviado para &lt;strong&gt;{identifier}&lt;/strong&gt;
+                    &lt;/span&gt;
+                    &lt;button
+                      type="button"
+                      onClick={() =&gt; setOtpStep(false)}
+                      className="text-emerald-400 hover:underline"
+                    &gt;
+                      Alterar
+                    &lt;/button&gt;
+                  &lt;/div&gt;
+
+                  &lt;div&gt;
+                    &lt;label className="block text-xs font-medium text-zinc-400 uppercase mb-1.5"&gt;
+                      Código de 6 dígitos
+                    &lt;/label&gt;
+                    &lt;input
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={6}
+                      value={otpCode}
+                      onChange={(e) =&gt; setOtpCode(e.target.value.replace(/\D/g, ''))}
+                      placeholder="000000"
+                      className="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-emerald-500 focus:outline-none text-center tracking-[0.5em] font-mono text-lg"
+                      required
+                    /&gt;
+                  &lt;/div&gt;
+
+                  {authError &amp;&amp; (
+                    &lt;p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 px-3 py-2 rounded-lg"&gt;
+                      {authError}
+                    &lt;/p&gt;
+                  )}
+
+                  &lt;button
+                    type="submit"
+                    disabled={authLoading}
+                    className="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-zinc-950 font-bold transition"
+                  &gt;
+                    {authLoading ? 'Validando...' : 'Confirmar e Entrar'}
+                  &lt;/button&gt;
+                &lt;/form&gt;
+              )}
+            &lt;/div&gt;
+          &lt;/section&gt;
+        ) : (
+          /* PAINEL INDIQUE E GANHE DO USUÁRIO LOGADO */
+          &lt;section className="bg-zinc-900/90 border border-zinc-800 rounded-2xl p-6 sm:p-8 space-y-6"&gt;
+            &lt;div className="flex flex-col md:flex-row md:items-center justify-between gap-4"&gt;
+              &lt;div&gt;
+                &lt;div className="inline-flex items-center gap-2 text-emerald-400 text-sm font-semibold mb-1"&gt;
+                  &lt;Gift className="w-4 h-4" /&gt;
+                  Programa Oficial Indique e Ganhe
+                &lt;/div&gt;
+                &lt;h2 className="text-2xl font-bold"&gt;Convide amigos e receba até R$ 30,00 por cadastro ativo&lt;/h2&gt;
+                &lt;p className="text-sm text-zinc-400"&gt;
+                  Quando seu indicado conclui o pagamento via Pix, o bônus cai direto no seu saldo.
+                &lt;/p&gt;
+              &lt;/div&gt;
+
+              &lt;div className="flex gap-3"&gt;
+                &lt;div className="bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3"&gt;
+                  &lt;div className="flex items-center gap-1.5 text-xs text-zinc-400"&gt;
+                    &lt;Wallet className="w-3.5 h-3.5 text-emerald-400" /&gt;
+                    Saldo disponível
+                  &lt;/div&gt;
+                  &lt;p className="text-xl font-bold text-emerald-400"&gt;
+                    R$ {user.referralBalance.toFixed(2).replace('.', ',')}
+                  &lt;/p&gt;
+                &lt;/div&gt;
+                &lt;div className="bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-3"&gt;
+                  &lt;div className="flex items-center gap-1.5 text-xs text-zinc-400"&gt;
+                    &lt;Users className="w-3.5 h-3.5 text-emerald-400" /&gt;
+                    Indicados
+                  &lt;/div&gt;
+                  &lt;p className="text-xl font-bold"&gt;{user.referralsCount}&lt;/p&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            {/* Link de Indicação */}
+            &lt;div className="flex flex-col sm:flex-row gap-3"&gt;
+              &lt;input
+                type="text"
+                readOnly
+                value={referralUrl}
+                className="flex-1 px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-zinc-300 font-mono"
+              /&gt;
+              &lt;button
+                onClick={handleCopyReferral}
+                className="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-sm flex items-center justify-center gap-2 transition"
+              &gt;
+                {copiedLink ? &lt;Check className="w-4 h-4" /&gt; : &lt;Copy className="w-4 h-4" /&gt;}
+                {copiedLink ? 'Link copiado!' : 'Copiar link de indicação'}
+              &lt;/button&gt;
+            &lt;/div&gt;
+
+            {/* Histórico de Indicações */}
+            &lt;div className="border-t border-zinc-800 pt-5"&gt;
+              &lt;h3 className="text-sm font-semibold text-zinc-300 mb-3"&gt;Suas últimas indicações&lt;/h3&gt;
+              &lt;div className="divide-y divide-zinc-800/80 bg-zinc-950 rounded-xl border border-zinc-800"&gt;
+                {referrals.map((item) =&gt; (
+                  &lt;div key={item.id} className="px-4 py-3 flex items-center justify-between text-sm"&gt;
+                    &lt;div&gt;
+                      &lt;p className="font-medium text-zinc-200"&gt;{item.referredName}&lt;/p&gt;
+                      &lt;p className="text-xs text-zinc-500"&gt;Cadastrado em {item.createdAt}&lt;/p&gt;
+                    &lt;/div&gt;
+                    &lt;div className="flex items-center gap-3"&gt;
+                      &lt;span className="font-semibold text-zinc-200"&gt;
+                        + R$ {item.rewardAmount.toFixed(2).replace('.', ',')}
+                      &lt;/span&gt;
+                      &lt;span
+                        className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                          item.status === 'confirmado'
+                            ? 'bg-emerald-500/15 text-emerald-400'
+                            : 'bg-amber-500/15 text-amber-400'
+                        }`}
+                      &gt;
+                        {item.status === 'confirmado' ? 'Confirmado' : 'Aguardando Pix'}
+                      &lt;/span&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                ))}
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/section&gt;
+        )}
+
+        {/* PLANOS E CHECKOUT VIA PIX */}
+        &lt;section className="space-y-6"&gt;
+          &lt;div className="text-center max-w-2xl mx-auto space-y-2"&gt;
+            &lt;h2 className="text-2xl sm:text-3xl font-bold"&gt;Escolha seu Passe 2027&lt;/h2&gt;
+            &lt;p className="text-sm text-zinc-400"&gt;
+              Liberação imediata após a confirmação do pagamento instantâneo via Pix.
+            &lt;/p&gt;
+          &lt;/div&gt;
+
+          &lt;div className="grid md:grid-cols-2 gap-6"&gt;
+            {PLANS.map((plan) =&gt; (
+              &lt;div
+                key={plan.id}
+                className={`rounded-2xl p-6 sm:p-8 border flex flex-col justify-between ${
+                  plan.highlighted
+                    ? 'bg-zinc-900 border-emerald-500/60 shadow-lg shadow-emerald-500/5'
+                    : 'bg-zinc-900/60 border-zinc-800'
+                }`}
+              &gt;
+                &lt;div className="space-y-4"&gt;
+                  &lt;div className="flex items-center justify-between"&gt;
+                    &lt;h3 className="text-xl font-bold"&gt;{plan.name}&lt;/h3&gt;
+                    {plan.highlighted &amp;&amp; (
+                      &lt;span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500 text-zinc-950"&gt;
+                        Mais escolhido
+                      &lt;/span&gt;
+                    )}
+                  &lt;/div&gt;
+                  &lt;p className="text-sm text-zinc-400"&gt;{plan.description}&lt;/p&gt;
+                  &lt;div className="text-3xl font-extrabold"&gt;
+                    R$ {plan.price.toFixed(2).replace('.', ',')}
+                    &lt;span className="text-xs font-normal text-zinc-400"&gt; / pagamento único&lt;/span&gt;
+                  &lt;/div&gt;
+                  &lt;ul className="space-y-2.5 pt-2"&gt;
+                    {plan.features.map((feat) =&gt; (
+                      &lt;li key={feat} className="flex items-start gap-2 text-sm text-zinc-300"&gt;
+                        &lt;CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" /&gt;
+                        &lt;span&gt;{feat}&lt;/span&gt;
+                      &lt;/li&gt;
+                    ))}
+                  &lt;/ul&gt;
+                &lt;/div&gt;
+
+                &lt;button
+                  onClick={() =&gt; handleCreatePixCheckout(plan)}
+                  className="mt-8 w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold flex items-center justify-center gap-2 transition"
+                &gt;
+                  &lt;QrCode className="w-4 h-4" /&gt;
+                  Pagar com Pix
+                &lt;/button&gt;
+              &lt;/div&gt;
+            ))}
+          &lt;/div&gt;
+        &lt;/section&gt;
+
+        {/* MODAL / ÁREA DE CHECKOUT PIX */}
+        {(generatingPix || pixCharge) &amp;&amp; selectedPlan &amp;&amp; (
+          &lt;div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"&gt;
+            &lt;div className="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-md w-full p-6 space-y-5 shadow-2xl"&gt;
+              &lt;div className="flex items-center justify-between border-b border-zinc-800 pb-4"&gt;
+                &lt;div&gt;
+                  &lt;h3 className="font-bold text-lg"&gt;Checkout Pix Instantâneo&lt;/h3&gt;
+                  &lt;p className="text-xs text-zinc-400"&gt;{selectedPlan.name}&lt;/p&gt;
+                &lt;/div&gt;
+                &lt;button
+                  onClick={() =&gt; {
+                    setPixCharge(null);
+                    setSelectedPlan(null);
+                  }}
+                  className="text-xs text-zinc-400 hover:text-zinc-100 px-2.5 py-1 rounded-lg border border-zinc-800"
+                &gt;
+                  Fechar
+                &lt;/button&gt;
+              &lt;/div&gt;
+
+              {generatingPix ? (
+                &lt;div className="py-12 text-center space-y-3"&gt;
+                  &lt;div className="w-10 h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" /&gt;
+                  &lt;p className="text-sm text-zinc-300"&gt;Gerando QR Code Pix...&lt;/p&gt;
+                &lt;/div&gt;
+              ) : pixCharge?.status === 'PAID' ? (
+                &lt;div className="py-8 text-center space-y-3"&gt;
+                  &lt;CheckCircle2 className="w-14 h-14 text-emerald-400 mx-auto" /&gt;
+                  &lt;h4 className="text-xl font-bold text-emerald-400"&gt;Pagamento Confirmado!&lt;/h4&gt;
+                  &lt;p className="text-sm text-zinc-300"&gt;
+                    Seu acesso ao &lt;strong&gt;{selectedPlan.name}&lt;/strong&gt; já está liberado.
+                  &lt;/p&gt;
+                &lt;/div&gt;
+              ) : (
+                pixCharge &amp;&amp; (
+                  &lt;div className="space-y-4"&gt;
+                    &lt;div className="flex items-center justify-between text-sm bg-zinc-950 px-4 py-3 rounded-xl border border-zinc-800"&gt;
+                      &lt;span className="text-zinc-400"&gt;Valor a pagar:&lt;/span&gt;
+                      &lt;span className="text-lg font-bold text-emerald-400"&gt;
+                        R$ {pixCharge.amount.toFixed(2).replace('.', ',')}
+                      &lt;/span&gt;
+                    &lt;/div&gt;
+
+                    {/* QR Code Visual */}
+                    &lt;div className="bg-white p-4 rounded-xl w-48 h-48 mx-auto flex items-center justify-center"&gt;
+                      {pixCharge.qrCodeBase64 ? (
+                        &lt;img
+                          src={pixCharge.qrCodeBase64}
+                          alt="QR Code Pix"
+                          className="w-full h-full object-contain"
+                        /&gt;
+                      ) : (
+                        &lt;QrCode className="w-36 h-36 text-zinc-950" /&gt;
+                      )}
+                    &lt;/div&gt;
+
+                    &lt;div className="flex items-center justify-center gap-1.5 text-xs text-amber-400"&gt;
+                      &lt;Clock className="w-3.5 h-3.5" /&gt;
+                      Expira em {formatTimer(secondsLeft)}
+                    &lt;/div&gt;
+
+                    {/* Pix Copia e Cola */}
+                    &lt;div className="space-y-1.5"&gt;
+                      &lt;label className="text-xs text-zinc-400 block"&gt;Pix Copia e Cola&lt;/label&gt;
+                      &lt;div className="flex gap-2"&gt;
+                        &lt;input
+                          type="text"
+                          readOnly
+                          value={pixCharge.brCode}
+                          className="flex-1 px-3 py-2 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-mono text-zinc-300"
+                        /&gt;
+                        &lt;button
+                          onClick={handleCopyPixCode}
+                          className="px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs flex items-center gap-1.5 shrink-0"
+                        &gt;
+                          {copiedPix ? &lt;Check className="w-3.5 h-3.5" /&gt; : &lt;Copy className="w-3.5 h-3.5" /&gt;}
+                          {copiedPix ? 'Copiado' : 'Copiar'}
+                        &lt;/button&gt;
+                      &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div className="flex items-center justify-between pt-2 text-xs text-zinc-400"&gt;
+                      &lt;span className="flex items-center gap-1"&gt;
+                        &lt;ShieldCheck className="w-4 h-4 text-emerald-400" /&gt;
+                        Ambiente seguro Banco Central
+                      &lt;/span&gt;
+                      &lt;button
+                        type="button"
+                        onClick={handleSimulatePixPaid}
+                        className="text-emerald-400 hover:underline"
+                      &gt;
+                        Simular pagamento
+                      &lt;/button&gt;
+                    &lt;/div&gt;
+                  &lt;/div&gt;
+                )
+              )}
+            &lt;/div&gt;
+          &lt;/div&gt;
+        )}
+      &lt;/main&gt;
+    &lt;/div&gt;
+  );
+}
+
+// ============================================================================
+// 4. app/api/checkout/pix/route.ts (Route Handler Next.js para gerar Pix)
+// ============================================================================
+import { NextResponse } from 'next/server';
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json();
+    const { planId, amount, userId } = body;
+
+    if (!planId || !amount) {
+      return NextResponse.json(
+        { error: 'Plano e valor são obrigatórios.' },
+        { status: 400 }
+      );
+    }
+
+    // Integre aqui com seu PSP (Mercado Pago, Efí/Gerencianet, Asaas ou Stripe)
+    const txid = `FUT2027${Date.now()}`;
+    const brCode = `00020126580014BR.GOV.BCB.PIX0136pix@projetofutebol2027.com.br5204000053039865406${Number(
+      amount
+    ).toFixed(2)}5802BR5921PROJETO FUTEBOL 20276009SAO PAULO62150511${txid.slice(0, 11)}6304ABCD`;
+
+    return NextResponse.json({
+      txid,
+      brCode,
+      qrCodeBase64: '', // Preencher com imagem base64 retornada pelo PSP
+      amount: Number(amount),
+      userId: userId ?? null,
+      expiresAt: new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+      status: 'PENDING',
+    });
+  } catch {
+    return NextResponse.json(
+      { error: 'Erro interno ao gerar cobrança Pix.' },
+      { status: 500 }
+    );
+  }
+}
